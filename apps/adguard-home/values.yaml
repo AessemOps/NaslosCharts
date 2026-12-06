@@ -15,10 +15,11 @@ persistence:
     size: 1Gi
     storageClass: ""
 
-# The chart pins the wizard's suggested admin port to 3000 (see
-# ADGUARD_HOME_DEFAULT_WEB_PORT in the template), so the catalog route, probes
-# and Service all stay valid after setup. Change the admin port in AdGuard only
-# if you also update the Service and route targets.
+# The chart pins the admin UI to 3000: ADGUARD_HOME_DEFAULT_WEB_PORT only
+# suggests the port to the wizard, so --web-addr in the template forces 3000 on
+# every start regardless of what the wizard or the UI saves. That keeps the
+# probes, Service and catalog route valid. Change the admin port in AdGuard only
+# if you also update the container args, the probes, the Service and the route.
 # DNS listens on 53/tcp and 53/udp only through the chart's ClusterIP Service,
 # so other pods can resolve through it. It is cluster-internal: the chart sets
 # no hostPort or NodePort and does not use hostNetwork.

@@ -45,7 +45,9 @@ spec:
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
-            - { name: OLLAMA_BASE_URL, value: {{ .Values.ollamaUrl | quote }} }
+            {{- with .Values.ollamaUrl }}
+            - { name: OLLAMA_BASE_URL, value: {{ . | quote }} }
+            {{- end }}
             - { name: WEBUI_SECRET_KEY, value: {{ .Values.secretKey | quote }} }
             - { name: WEBUI_ADMIN_EMAIL, value: {{ .Values.adminEmail | quote }} }
             - { name: WEBUI_ADMIN_PASSWORD, value: {{ .Values.adminPassword | quote }} }

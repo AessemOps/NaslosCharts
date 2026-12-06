@@ -21,9 +21,6 @@ services:
   - name: "{{ .Release.Name }}"
     port: 3000
     scheme: http
-  - name: "{{ .Release.Name }}"
-    port: 80
-    scheme: http
 exposure:
   subdomain: adguard
   tls: true

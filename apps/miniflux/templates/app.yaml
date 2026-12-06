@@ -119,7 +119,7 @@ spec:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
-            - { name: DATABASE_URL, value: "postgres://{{ .Values.postgres.user }}:{{ .Values.dbPassword | urlquery }}@{{ .Release.Name }}-postgres:5432/{{ .Values.postgres.database }}?sslmode=disable" }
+            - { name: DATABASE_URL, value: "postgres://{{ .Values.postgres.user }}:{{ .Values.dbPassword | urlquery | replace "+" "%20" }}@{{ .Release.Name }}-postgres:5432/{{ .Values.postgres.database }}?sslmode=disable" }
             - { name: RUN_MIGRATIONS, value: "1" }
             - { name: CREATE_ADMIN, value: "1" }
             - { name: ADMIN_USERNAME, value: "{{ .Values.adminUsername }}" }

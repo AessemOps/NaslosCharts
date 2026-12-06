@@ -14,10 +14,12 @@ schema:
       type: string
       title: Ollama URL
       description: >-
-        Ollama API endpoint. The default assumes a release named `ollama` in
-        the shared naslos-apps namespace; use the Ollama Service DNS name for
-        the actual namespace when apps are isolated.
-      default: http://ollama.naslos-apps.svc.cluster.local:11434
+        Optional Ollama API endpoint. Leave blank to configure the connection
+        later in the Open WebUI admin panel. When set, use the Ollama Service
+        DNS name for its real namespace, e.g.
+        http://ollama.<ollama-namespace>.svc.cluster.local:11434 on an
+        isolated install.
+      default: ""
     secretKey:
       type: string
       title: Session secret
@@ -51,9 +53,9 @@ schema:
       type: string
       title: Timezone
       default: Etc/UTC
-  required: [ollamaUrl, secretKey, adminEmail, adminPassword, publicUrl]
+  required: [secretKey, adminEmail, adminPassword, publicUrl]
 defaultValues:
-  ollamaUrl: http://ollama.naslos-apps.svc.cluster.local:11434
+  ollamaUrl: ""
   secretKey: open-webui-change-me
   adminEmail: admin@example.com
   adminPassword: open-webui-change-me

@@ -5,11 +5,12 @@ image:
 
 timezone: Etc/UTC
 
-# Ollama API endpoint. The default assumes the standalone `ollama` release is
-# named `ollama` in the shared `naslos-apps` namespace. With per-app isolation,
-# use the Ollama Service DNS name for its actual namespace instead.
-# Open WebUI starts without a model; pull models after Ollama is reachable.
-ollamaUrl: http://ollama.naslos-apps.svc.cluster.local:11434
+# Optional Ollama API endpoint. Empty by default: the chart sets no
+# OLLAMA_BASE_URL and Open WebUI falls back to its own default or the
+# connection configured in the admin panel. On an isolated install, set the
+# Ollama Service DNS name for its real namespace, e.g.
+# http://ollama.<ollama-namespace>.svc.cluster.local:11434.
+ollamaUrl: ""
 
 # Signing key for sessions. Keep it stable; change the default and rotate only
 # if you accept that users are logged out.

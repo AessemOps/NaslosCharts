@@ -61,25 +61,37 @@ spec:
         - name: adguard-home
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # --web-addr pins the admin UI to 3000 on every start, overriding the
+          # port saved by the setup wizard or the UI. That keeps the probes,
+          # Service and catalog route valid when a wizard run would otherwise
+          # pick the default port 80. The remaining args mirror the image CMD,
+          # which args would otherwise replace.
+          args:
+            - --no-check-update
+            - -c
+            - /opt/adguardhome/conf/AdGuardHome.yaml
+            - -w
+            - /opt/adguardhome/work
+            - --web-addr
+            - 0.0.0.0:3000
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: ADGUARD_HOME_DEFAULT_WEB_PORT, value: "3000" }
           ports:
-            - { name: http-setup, containerPort: 3000, protocol: TCP }
-            - { name: http, containerPort: 80, protocol: TCP }
+            - { name: http, containerPort: 3000, protocol: TCP }
             - { name: dns-tcp, containerPort: 53, protocol: TCP }
             - { name: dns-udp, containerPort: 53, protocol: UDP }
           volumeMounts:
             - { name: work, mountPath: /opt/adguardhome/work }
             - { name: config, mountPath: /opt/adguardhome/conf }
           readinessProbe:
-            tcpSocket: { port: 3000 }
+            tcpSocket: { port: http }
             initialDelaySeconds: 20
             periodSeconds: 20
           livenessProbe:
-            tcpSocket: { port: 3000 }
+            tcpSocket: { port: http }
             initialDelaySeconds: 60
             periodSeconds: 30
           resources:
@@ -106,13 +118,9 @@ spec:
     app.kubernetes.io/instance: {{ .Release.Name }}
     app.kubernetes.io/component: app
   ports:
-    - name: http-setup
+    - name: http
       port: 3000
       targetPort: 3000
-      protocol: TCP
-    - name: http
-      port: 80
-      targetPort: 80
       protocol: TCP
     - name: dns-tcp
       port: 53
