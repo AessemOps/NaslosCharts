@@ -1,0 +1,48 @@
+name: stirling-pdf
+displayName: Stirling PDF
+description: Locally hosted PDF toolkit for editing, converting, merging and signing.
+category: productivity
+icon: "SP"
+website: https://stirlingpdf.io
+version: 0.1.0
+capabilities: [env]
+tags: [pdf, documents, tools]
+schema:
+  type: object
+  properties:
+    adminUsername:
+      type: string
+      title: Admin username
+      description: Initial administrator account. Only used while the app has no users.
+      default: admin
+    adminPassword:
+      type: string
+      title: Admin password
+      format: password
+      description: Initial administrator password. Only used while the app has no users.
+      default: stirling-change-me
+    locale:
+      type: string
+      title: Locale
+      description: Default interface locale, e.g. en-US.
+      default: en-US
+    timezone:
+      type: string
+      title: Timezone
+      default: Etc/UTC
+  required: [adminUsername, adminPassword, locale, timezone]
+defaultValues:
+  adminUsername: admin
+  adminPassword: stirling-change-me
+  locale: en-US
+  timezone: Etc/UTC
+services:
+  - name: "{{ .Release.Name }}"
+    port: 8080
+    scheme: http
+exposure:
+  subdomain: pdf
+  tls: true
+  auth: true
+  localOnly: false
+  internet: true

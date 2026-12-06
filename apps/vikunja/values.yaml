@@ -1,0 +1,34 @@
+image:
+  repository: vikunja/vikunja
+  tag: latest
+  pullPolicy: IfNotPresent
+
+timezone: Etc/UTC
+
+# Public URL users open, used for links and notifications.
+publicUrl: https://vikunja.local
+
+# Secret used to sign tokens. Change the default before exposing the app.
+jwtSecret: vikunja-change-me
+
+# Allow visitors to register. The first registered user becomes the admin;
+# turn registration off after that by reinstalling with
+# enableRegistration: false.
+enableRegistration: true
+
+persistence:
+  # SQLite database and uploaded attachments.
+  data:
+    size: 5Gi
+    storageClass: ""
+
+service:
+  port: 3456
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi

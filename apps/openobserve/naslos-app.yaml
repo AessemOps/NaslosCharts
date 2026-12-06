@@ -1,0 +1,51 @@
+name: openobserve
+displayName: OpenObserve
+description: Observability platform for logs, metrics, traces and frontend monitoring.
+category: development
+icon: "OO"
+website: https://openobserve.ai
+version: 0.1.0
+capabilities: [env]
+tags: [observability, logs, metrics, traces, monitoring]
+schema:
+  type: object
+  properties:
+    rootEmail:
+      type: string
+      title: Root email
+      description: Login for the initial administrator account, created on first start.
+      default: root@example.com
+    rootPassword:
+      type: string
+      title: Root password
+      format: password
+      description: >-
+        At least 8 characters with an uppercase letter, a lowercase letter, a
+        digit and a special character. Only used when the account is created;
+        changing it later does not rotate the password.
+      default: openobserve-change-me-A1!
+    timezone:
+      type: string
+      title: Timezone
+      default: Etc/UTC
+    telemetry:
+      type: boolean
+      title: Anonymous usage telemetry
+      description: Send anonymous usage statistics to zinclabs; disable for a fully offline setup.
+      default: true
+  required: [rootEmail, rootPassword, timezone, telemetry]
+defaultValues:
+  rootEmail: root@example.com
+  rootPassword: openobserve-change-me-A1!
+  timezone: Etc/UTC
+  telemetry: true
+services:
+  - name: "{{ .Release.Name }}"
+    port: 5080
+    scheme: http
+exposure:
+  subdomain: openobserve
+  tls: true
+  auth: true
+  localOnly: false
+  internet: true

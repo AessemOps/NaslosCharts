@@ -1,0 +1,36 @@
+name: ollama
+displayName: Ollama
+description: Run local large language models and serve them over an OpenAI-compatible API.
+category: development
+icon: "Ol"
+website: https://ollama.com
+version: 0.1.0
+capabilities: [env]
+tags: [ai, llm, models, development]
+schema:
+  type: object
+  properties:
+    keepAlive:
+      type: string
+      title: Keep-alive
+      description: How long a model stays loaded after its last request, e.g. "5m" or "-1" to keep it loaded.
+      default: 5m
+    maxLoadedModels:
+      type: integer
+      title: Max loaded models
+      description: Maximum number of models kept in memory at once.
+      default: 1
+  required: [keepAlive, maxLoadedModels]
+defaultValues:
+  keepAlive: 5m
+  maxLoadedModels: 1
+services:
+  - name: "{{ .Release.Name }}"
+    port: 11434
+    scheme: http
+exposure:
+  subdomain: ""
+  tls: false
+  auth: false
+  localOnly: false
+  internet: true

@@ -1,0 +1,10 @@
+apiVersion: v2
+name: ntfy
+description: Simple HTTP-based push notification server for scripts, apps and devices
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/ntfy.png
+home: https://ntfy.sh
+sources:
+  - https://github.com/binwiederhier/ntfy

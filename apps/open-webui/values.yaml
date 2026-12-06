@@ -1,0 +1,45 @@
+image:
+  repository: ghcr.io/open-webui/open-webui
+  tag: main
+  pullPolicy: IfNotPresent
+
+timezone: Etc/UTC
+
+# Optional Ollama API endpoint. Empty by default: the chart sets no
+# OLLAMA_BASE_URL and Open WebUI falls back to its own default or the
+# connection configured in the admin panel. On an isolated install, set the
+# Ollama Service DNS name for its real namespace, e.g.
+# http://ollama.<ollama-namespace>.svc.cluster.local:11434.
+ollamaUrl: ""
+
+# Signing key for sessions. Keep it stable; change the default and rotate only
+# if you accept that users are logged out.
+secretKey: open-webui-change-me
+
+# Initial administrator account, seeded on first start when no users exist.
+adminEmail: admin@example.com
+adminPassword: open-webui-change-me
+
+# Public URL of the app, used for links and integrations.
+publicUrl: https://chat.local
+
+# Allow visitors to create their own accounts. Off by default so the seeded
+# administrator is the only first user.
+enableSignup: false
+
+persistence:
+  # Chat history, uploaded documents, vector store and user settings.
+  data:
+    size: 5Gi
+    storageClass: ""
+
+service:
+  port: 8080
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi

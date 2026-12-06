@@ -1,0 +1,74 @@
+name: open-webui
+displayName: Open WebUI
+description: Self-hosted AI chat interface for Ollama and OpenAI-compatible models.
+category: development
+icon: "OW"
+website: https://openwebui.com
+version: 0.1.0
+capabilities: [env]
+tags: [ai, chat, llm, ollama]
+schema:
+  type: object
+  properties:
+    ollamaUrl:
+      type: string
+      title: Ollama URL
+      description: >-
+        Optional Ollama API endpoint. Leave blank to configure the connection
+        later in the Open WebUI admin panel. When set, use the Ollama Service
+        DNS name for its real namespace, e.g.
+        http://ollama.<ollama-namespace>.svc.cluster.local:11434 on an
+        isolated install.
+      default: ""
+    secretKey:
+      type: string
+      title: Session secret
+      format: password
+      description: Signing key for sessions. Keep it stable, change the default, and rotate only if you accept that users are logged out.
+      default: open-webui-change-me
+    adminEmail:
+      type: string
+      title: Admin email
+      description: Email for the initial administrator account, created on first start.
+      default: admin@example.com
+    adminPassword:
+      type: string
+      title: Admin password
+      format: password
+      description: >-
+        Password for the initial administrator account. At least 8 characters.
+        Only used on first start; change it again in the app.
+      default: open-webui-change-me
+    publicUrl:
+      type: string
+      title: Public URL
+      description: URL users open, e.g. https://chat.example.com.
+      default: https://chat.local
+    enableSignup:
+      type: boolean
+      title: Allow sign-up
+      description: Allow visitors to create their own accounts. Off by default so the seeded admin is the only first user.
+      default: false
+    timezone:
+      type: string
+      title: Timezone
+      default: Etc/UTC
+  required: [secretKey, adminEmail, adminPassword, publicUrl]
+defaultValues:
+  ollamaUrl: ""
+  secretKey: open-webui-change-me
+  adminEmail: admin@example.com
+  adminPassword: open-webui-change-me
+  publicUrl: https://chat.local
+  enableSignup: false
+  timezone: Etc/UTC
+services:
+  - name: "{{ .Release.Name }}"
+    port: 8080
+    scheme: http
+exposure:
+  subdomain: chat
+  tls: true
+  auth: true
+  localOnly: false
+  internet: true

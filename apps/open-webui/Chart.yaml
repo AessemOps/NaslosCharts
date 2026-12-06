@@ -1,0 +1,10 @@
+apiVersion: v2
+name: open-webui
+description: Self-hosted AI chat interface for local and remote language models
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/open-webui.png
+home: https://openwebui.com
+sources:
+  - https://github.com/open-webui/open-webui

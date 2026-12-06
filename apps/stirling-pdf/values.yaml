@@ -1,0 +1,35 @@
+image:
+  repository: stirlingtools/stirling-pdf
+  tag: latest
+  pullPolicy: IfNotPresent
+
+timezone: Etc/UTC
+locale: en-US
+
+# Stirling PDF's own login. The initial admin credentials are only applied
+# while its internal database has no users; change them again in the app after
+# the first login.
+enableLogin: true
+adminUsername: admin
+adminPassword: stirling-change-me
+
+persistence:
+  # Application settings and the internal user database.
+  config:
+    size: 2Gi
+    storageClass: ""
+  # Uploaded and generated PDF files.
+  storage:
+    size: 10Gi
+    storageClass: ""
+
+service:
+  port: 8080
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi

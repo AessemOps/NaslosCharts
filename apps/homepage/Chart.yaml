@@ -1,0 +1,10 @@
+apiVersion: v2
+name: homepage
+description: Customizable homelab dashboard with service integrations and widgets
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/homepage.png
+home: https://gethomepage.dev
+sources:
+  - https://github.com/gethomepage/homepage

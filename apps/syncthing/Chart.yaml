@@ -1,0 +1,10 @@
+apiVersion: v2
+name: syncthing
+description: Continuous peer-to-peer file synchronization for your devices
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/syncthing.png
+home: https://syncthing.net
+sources:
+  - https://github.com/syncthing/syncthing

@@ -1,0 +1,10 @@
+apiVersion: v2
+name: vikunja
+description: Self-hosted task and project management with lists, boards and sharing
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/vikunja.png
+home: https://vikunja.io
+sources:
+  - https://github.com/go-vikunja/vikunja

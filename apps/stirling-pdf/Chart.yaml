@@ -1,0 +1,10 @@
+apiVersion: v2
+name: stirling-pdf
+description: Locally hosted PDF toolkit for editing, converting and signing files
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/stirling-pdf.png
+home: https://stirlingpdf.io
+sources:
+  - https://github.com/Stirling-Tools/Stirling-PDF

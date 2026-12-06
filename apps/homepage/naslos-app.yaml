@@ -1,0 +1,47 @@
+name: homepage
+displayName: Homepage
+description: Customizable homelab dashboard with service integrations and widgets.
+category: productivity
+icon: "Hp"
+website: https://gethomepage.dev
+version: 0.1.0
+capabilities: [env]
+tags: [dashboard, homelab, widgets]
+schema:
+  type: object
+  properties:
+    allowedHosts:
+      type: string
+      title: Allowed hosts
+      description: >-
+        Host names Homepage accepts requests for. "*" is convenient for a
+        homelab; set the exact public host to reject spoofed Host headers.
+      default: "*"
+    puid:
+      type: integer
+      title: PUID
+      default: 1000
+    pgid:
+      type: integer
+      title: PGID
+      default: 1000
+    timezone:
+      type: string
+      title: Timezone
+      default: Etc/UTC
+  required: [allowedHosts, puid, pgid, timezone]
+defaultValues:
+  allowedHosts: "*"
+  puid: 1000
+  pgid: 1000
+  timezone: Etc/UTC
+services:
+  - name: "{{ .Release.Name }}"
+    port: 3000
+    scheme: http
+exposure:
+  subdomain: home
+  tls: true
+  auth: true
+  localOnly: true
+  internet: true
