@@ -1,0 +1,91 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-data
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with .Values.persistence.data.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.persistence.data.size }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      annotations:
+        naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
+      labels:
+        app.kubernetes.io/name: {{ .Chart.Name }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: ntfy
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["serve"]
+          envFrom:
+            - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
+          env:
+            - { name: TZ, value: "{{ .Values.timezone }}" }
+            - { name: NTFY_BASE_URL, value: {{ .Values.baseUrl | quote }} }
+            - { name: NTFY_BEHIND_PROXY, value: "true" }
+            - { name: NTFY_CACHE_FILE, value: "/var/cache/ntfy/cache.db" }
+            - { name: NTFY_AUTH_FILE, value: "/var/cache/ntfy/user.db" }
+            - { name: NTFY_ATTACHMENT_CACHE_DIR, value: "/var/cache/ntfy/attachments" }
+            - { name: NTFY_ENABLE_LOGIN, value: "true" }
+            - { name: NTFY_AUTH_DEFAULT_ACCESS, value: "deny-all" }
+            - { name: NTFY_CACHE_DURATION, value: "{{ .Values.cacheDuration }}" }
+          ports:
+            - { name: http, containerPort: 80 }
+          volumeMounts:
+            - { name: data, mountPath: /var/cache/ntfy }
+          readinessProbe:
+            httpGet: { path: /v1/health, port: 80 }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          livenessProbe:
+            httpGet: { path: /v1/health, port: 80 }
+            initialDelaySeconds: 45
+            periodSeconds: 30
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: 80

@@ -1,0 +1,10 @@
+apiVersion: v2
+name: openobserve
+description: Observability platform for logs, metrics, traces and RUM
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/openobserve.png
+home: https://openobserve.ai
+sources:
+  - https://github.com/openobserve/openobserve

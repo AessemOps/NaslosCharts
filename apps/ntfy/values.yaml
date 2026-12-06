@@ -1,0 +1,34 @@
+image:
+  repository: binwiederhier/ntfy
+  tag: latest
+  pullPolicy: IfNotPresent
+
+timezone: Etc/UTC
+
+# Public base URL used in generated links and client configuration.
+baseUrl: https://ntfy.local
+
+# How long messages are kept in the cache, e.g. "12h" or "48h".
+cacheDuration: 12h
+
+# Auth is enabled with deny-all as the default access, so anonymous clients can
+# neither publish nor subscribe. Create users and tokens with `ntfy user add`
+# / `ntfy token add` (or declaratively via NTFY_AUTH_USERS), then grant access
+# with `ntfy access`. To allow anonymous read-write on a trusted LAN instead,
+# change NTFY_AUTH_DEFAULT_ACCESS in the template to read-write.
+persistence:
+  # Cached messages, attachments and the user/token database.
+  data:
+    size: 2Gi
+    storageClass: ""
+
+service:
+  port: 80
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: "500m"
+    memory: 256Mi

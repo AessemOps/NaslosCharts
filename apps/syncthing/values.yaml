@@ -1,0 +1,37 @@
+image:
+  repository: lscr.io/linuxserver/syncthing
+  tag: latest
+  pullPolicy: IfNotPresent
+
+timezone: Etc/UTC
+puid: 1000
+pgid: 1000
+
+# PVC providing the Naslos datasets root (the platform's `naslos-datasets`),
+# mounted read-write at /data when no dataset is attached.
+datasetsClaim: naslos-datasets
+
+# Datasets attached by the platform: one entry per selected managed dataset,
+# each mounted read-write at its platform mountPath. When empty, the chart
+# falls back to datasetsClaim above.
+datasets: []
+
+persistence:
+  # Syncthing config, device IDs and the SQLite index database.
+  config:
+    size: 2Gi
+    storageClass: ""
+
+# The UI is routed on 8384. The 22000 sync ports are cluster-internal only:
+# the chart sets no hostPort or NodePort. Outbound global discovery/relay
+# still works, but direct peer connections need platform-level exposure.
+service:
+  port: 8384
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi

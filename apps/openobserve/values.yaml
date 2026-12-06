@@ -1,0 +1,36 @@
+image:
+  repository: public.ecr.aws/zinclabs/openobserve
+  tag: latest
+  pullPolicy: IfNotPresent
+
+timezone: Etc/UTC
+
+# Root credentials created on the first start only. The password must be 8-128
+# characters and contain an uppercase letter, a lowercase letter, a digit and a
+# special character, otherwise OpenObserve refuses to start. Changing these
+# later does not rotate the existing account.
+rootEmail: root@example.com
+rootPassword: openobserve-change-me-A1!
+
+# Anonymous usage telemetry sent to zinclabs. Disable for a fully offline setup.
+telemetry: true
+
+# Single-node mode keeps metadata (SQLite), WAL and Parquet data in the data
+# volume. No external NATS, PostgreSQL or object storage is required.
+persistence:
+  data:
+    size: 10Gi
+    storageClass: ""
+
+service:
+  port: 5080
+  # OTLP/gRPC ingestion (traces, metrics, logs) is served on this port.
+  grpcPort: 5081
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi

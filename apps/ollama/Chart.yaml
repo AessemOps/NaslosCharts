@@ -1,0 +1,10 @@
+apiVersion: v2
+name: ollama
+description: Local large language model runtime with an OpenAI-compatible API
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/ollama.png
+home: https://ollama.com
+sources:
+  - https://github.com/ollama/ollama

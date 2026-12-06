@@ -1,0 +1,32 @@
+name: adguard-home
+displayName: AdGuard Home
+description: Network-wide DNS ad and tracker blocker with a web dashboard.
+category: networking
+icon: "AG"
+website: https://adguard.com/adguard-home/overview.html
+version: 0.1.0
+capabilities: [env]
+tags: [dns, adblock, networking, privacy]
+schema:
+  type: object
+  properties:
+    timezone:
+      type: string
+      title: Timezone
+      default: Etc/UTC
+  required: [timezone]
+defaultValues:
+  timezone: Etc/UTC
+services:
+  - name: "{{ .Release.Name }}"
+    port: 3000
+    scheme: http
+  - name: "{{ .Release.Name }}"
+    port: 80
+    scheme: http
+exposure:
+  subdomain: adguard
+  tls: true
+  auth: true
+  localOnly: true
+  internet: true

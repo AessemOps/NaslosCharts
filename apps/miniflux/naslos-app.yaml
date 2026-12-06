@@ -1,0 +1,61 @@
+name: miniflux
+displayName: Miniflux
+description: Minimalist RSS and Atom feed reader with a bundled PostgreSQL database.
+category: productivity
+icon: "Mf"
+website: https://miniflux.app
+version: 0.1.0
+capabilities: [env]
+tags: [rss, feeds, reader]
+schema:
+  type: object
+  properties:
+    baseUrl:
+      type: string
+      title: Base URL
+      description: Public URL of the reader, used for links and feed callbacks.
+      default: https://miniflux.local
+    adminUsername:
+      type: string
+      title: Admin username
+      description: Initial administrator account; only used on first start against an empty database.
+      default: admin
+    adminPassword:
+      type: string
+      title: Admin password
+      format: password
+      description: Initial administrator password; only used on first start against an empty database.
+      default: miniflux-change-me
+    dbPassword:
+      type: string
+      title: Database password
+      format: password
+      description: Password for the bundled PostgreSQL database.
+      default: miniflux-change-me
+    pollingFrequency:
+      type: integer
+      title: Polling frequency
+      description: Feed refresh interval in minutes.
+      default: 60
+    timezone:
+      type: string
+      title: Timezone
+      default: Etc/UTC
+  required: [baseUrl, adminPassword, dbPassword]
+defaultValues:
+  baseUrl: https://miniflux.local
+  adminUsername: admin
+  adminPassword: miniflux-change-me
+  dbPassword: miniflux-change-me
+  pollingFrequency: 60
+  timezone: Etc/UTC
+services:
+  - name: "{{ .Release.Name }}"
+    port: 8080
+    scheme: http
+exposure:
+  subdomain: miniflux
+  tls: true
+  auth: true
+  localOnly: false
+  internet: true

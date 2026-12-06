@@ -1,0 +1,33 @@
+image:
+  repository: ghcr.io/gethomepage/homepage
+  tag: latest
+  pullPolicy: IfNotPresent
+
+timezone: Etc/UTC
+puid: 1000
+pgid: 1000
+
+# Host names Homepage accepts requests for. "*" is convenient for a homelab;
+# set the exact public host to reject spoofed Host headers.
+allowedHosts: "*"
+
+persistence:
+  # services.yaml, settings.yaml, widgets.yaml and bookmarks.yaml.
+  config:
+    size: 1Gi
+    storageClass: ""
+  # Dashboard icons and background images.
+  images:
+    size: 1Gi
+    storageClass: ""
+
+service:
+  port: 3000
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: "500m"
+    memory: 512Mi

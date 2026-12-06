@@ -1,0 +1,30 @@
+image:
+  repository: ollama/ollama
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# How long a model stays loaded after its last request, e.g. "5m" or "-1" to
+# keep it loaded indefinitely.
+keepAlive: 5m
+
+# Maximum number of models kept in memory at once.
+maxLoadedModels: 1
+
+persistence:
+  # Downloaded model weights; models are large, so allow plenty of space.
+  models:
+    size: 20Gi
+    storageClass: ""
+
+service:
+  port: 11434
+
+# CPU-only: no GPU device scheduling in this version. Pull models with
+# `ollama pull` from Open WebUI or `kubectl exec` into this pod.
+resources:
+  requests:
+    cpu: 500m
+    memory: 2Gi
+  limits:
+    cpu: "4"
+    memory: 8Gi

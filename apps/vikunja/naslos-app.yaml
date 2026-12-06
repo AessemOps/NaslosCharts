@@ -1,0 +1,48 @@
+name: vikunja
+displayName: Vikunja
+description: Self-hosted task and project management with lists, boards and sharing.
+category: productivity
+icon: "Vk"
+website: https://vikunja.io
+version: 0.1.0
+capabilities: [env]
+tags: [tasks, projects, todo]
+schema:
+  type: object
+  properties:
+    publicUrl:
+      type: string
+      title: Public URL
+      description: URL users open, e.g. https://vikunja.example.com.
+      default: https://vikunja.local
+    jwtSecret:
+      type: string
+      title: JWT secret
+      format: password
+      description: Secret used to sign tokens. Change the default before exposing the app.
+      default: vikunja-change-me
+    enableRegistration:
+      type: boolean
+      title: Allow registration
+      description: Allow visitors to register. The first user becomes the admin; turn it off after that.
+      default: true
+    timezone:
+      type: string
+      title: Timezone
+      default: Etc/UTC
+  required: [publicUrl, jwtSecret, timezone]
+defaultValues:
+  publicUrl: https://vikunja.local
+  jwtSecret: vikunja-change-me
+  enableRegistration: true
+  timezone: Etc/UTC
+services:
+  - name: "{{ .Release.Name }}"
+    port: 3456
+    scheme: http
+exposure:
+  subdomain: vikunja
+  tls: true
+  auth: true
+  localOnly: false
+  internet: true

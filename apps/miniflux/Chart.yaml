@@ -1,0 +1,10 @@
+apiVersion: v2
+name: miniflux
+description: Minimalist RSS and Atom feed reader with a bundled PostgreSQL database
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/miniflux.png
+home: https://miniflux.app
+sources:
+  - https://github.com/miniflux/v2

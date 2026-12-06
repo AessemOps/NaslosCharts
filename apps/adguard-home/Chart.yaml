@@ -1,0 +1,10 @@
+apiVersion: v2
+name: adguard-home
+description: Network-wide DNS ad and tracker blocker with a web dashboard
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/adguard-home.png
+home: https://adguard.com/adguard-home/overview.html
+sources:
+  - https://github.com/AdguardTeam/AdGuardHome

@@ -1,0 +1,47 @@
+image:
+  repository: miniflux/miniflux
+  tag: latest
+  pullPolicy: IfNotPresent
+
+timezone: Etc/UTC
+
+# Public URL of the reader, used for links and feed callbacks.
+baseUrl: https://miniflux.local
+
+# Initial administrator account. CREATE_ADMIN only runs on first start against
+# an empty database; change the password in the app afterwards.
+adminUsername: admin
+adminPassword: miniflux-change-me
+
+# Password for the bundled PostgreSQL database.
+dbPassword: miniflux-change-me
+
+# Feed refresh interval in minutes.
+pollingFrequency: 60
+
+postgres:
+  image: postgres:16-alpine
+  user: miniflux
+  database: miniflux
+  persistence:
+    size: 5Gi
+    storageClass: ""
+
+service:
+  port: 8080
+
+resources:
+  app:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  postgres:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
