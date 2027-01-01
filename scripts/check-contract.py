@@ -18,6 +18,7 @@ import argparse
 import glob
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -56,7 +57,10 @@ def is_dns1123_label(value: str) -> bool:
 def is_root_var_mnt(path: object) -> bool:
     if not isinstance(path, str):
         return False
-    normalized = path.rstrip("/")
+    stripped = path.strip()
+    if not stripped:
+        return False
+    normalized = posixpath.normpath(stripped)
     return normalized == "/var/mnt"
 
 
@@ -185,8 +189,8 @@ def check_rendered_chart(folder: str, manifest: dict) -> list[str]:
         return [f"{folder}: helm template failed: {detail[-1] if detail else exc.returncode}"]
 
     errors: list[str] = []
-    capabilities = manifest.get("capabilities") or []
-    expects_env = "env" in capabilities
+    capabilities = manifest.get("capabilities")
+    expects_env = isinstance(capabilities, list) and "env" in capabilities
     is_privileged = bool(manifest.get("privileged", False))
     secret_name = f"{ENV_SECRET_PREFIX}{folder}"
     wired = False
