@@ -95,12 +95,12 @@ spec:
           imagePullPolicy: IfNotPresent
           securityContext:
             privileged: true
-          command: ["dockerd", "-H", "tcp://0.0.0.0:2375", "--tls=false"]
+          command: ["dockerd", "-H", "tcp://127.0.0.1:2375", "--tls=false"]
           volumeMounts:
             - { name: docker, mountPath: /var/lib/docker }
           readinessProbe:
             exec:
-              command: ["docker", "info"]
+              command: ["docker", "-H", "tcp://127.0.0.1:2375", "info"]
             initialDelaySeconds: 10
             periodSeconds: 10
           resources:
