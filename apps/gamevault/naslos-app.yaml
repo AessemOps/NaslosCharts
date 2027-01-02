@@ -4,7 +4,7 @@ description: Self-hosted game library and download server for DRM-free games.
 category: media
 icon: "GV"
 website: https://gamevau.lt
-version: 0.1.4
+version: 0.1.5
 capabilities: [env]
 tags: [games, library, media]
 schema:
@@ -21,7 +21,7 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
     adminUsername:
       type: string
       title: Initial admin username
@@ -40,7 +40,7 @@ schema:
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
   adminUsername: admin
   adminPassword: ""
   registrationDisabled: false

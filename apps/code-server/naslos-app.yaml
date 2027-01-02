@@ -4,7 +4,7 @@ description: VS Code in the browser with a persistent workspace and terminal.
 category: development
 icon: "CS"
 website: https://coder.com/docs/code-server
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [ide, development, editor]
 schema:
@@ -21,7 +21,7 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
     password:
       type: string
       title: Password
@@ -38,7 +38,7 @@ schema:
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
   password: ""
   sudoPassword: ""
 services:

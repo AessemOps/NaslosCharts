@@ -115,6 +115,9 @@ spec:
             - { name: http, containerPort: 3000 }
             - { name: ssh, containerPort: {{ .Values.sshPort }} }
           volumeMounts:
+            {{- range .Values.datasets }}
+            - { name: ds-{{ .name }}, mountPath: {{ .mountPath }} }
+            {{- end }}
             - { name: config, mountPath: /home/borgwarehouse/app/config }
             - { name: ssh, mountPath: /home/borgwarehouse/.ssh }
             - { name: ssh-host, mountPath: /etc/ssh }
@@ -130,6 +133,17 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
+        {{- range .Values.datasets }}
+        - name: ds-{{ .name }}
+          {{- if .claim }}
+          persistentVolumeClaim:
+            claimName: {{ .claim }}
+          {{- else }}
+          hostPath:
+            path: {{ .hostPath | quote }}
+            type: Directory
+          {{- end }}
+        {{- end }}
         - name: config
           persistentVolumeClaim:
             claimName: {{ .Release.Name }}-config

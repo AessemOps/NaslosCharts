@@ -195,6 +195,9 @@ spec:
             runAsUser: 0
             runAsNonRoot: false
           volumeMounts:
+            {{- range .Values.datasets }}
+            - { name: ds-{{ .name }}, mountPath: {{ .mountPath }} }
+            {{- end }}
             - { name: config, mountPath: /config }
             - { name: nginx-patch, mountPath: /patch, readOnly: true }
           resources:
@@ -234,6 +237,17 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
+        {{- range .Values.datasets }}
+        - name: ds-{{ .name }}
+          {{- if .claim }}
+          persistentVolumeClaim:
+            claimName: {{ .claim }}
+          {{- else }}
+          hostPath:
+            path: {{ .hostPath | quote }}
+            type: Directory
+          {{- end }}
+        {{- end }}
         - name: config
           persistentVolumeClaim:
             claimName: {{ .Release.Name }}-config

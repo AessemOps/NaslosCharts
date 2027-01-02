@@ -274,6 +274,9 @@ spec:
           ports:
             - { name: http, containerPort: 8000 }
           volumeMounts:
+            {{- range .Values.datasets }}
+            - { name: ds-{{ .name }}, mountPath: {{ .mountPath }} }
+            {{- end }}
             - { name: data, mountPath: /usr/src/paperless/data }
             - { name: media, mountPath: /usr/src/paperless/media }
             - { name: consume, mountPath: /usr/src/paperless/consume }
@@ -288,6 +291,17 @@ spec:
           resources:
             {{- toYaml .Values.resources.app | nindent 12 }}
       volumes:
+        {{- range .Values.datasets }}
+        - name: ds-{{ .name }}
+          {{- if .claim }}
+          persistentVolumeClaim:
+            claimName: {{ .claim }}
+          {{- else }}
+          hostPath:
+            path: {{ .hostPath | quote }}
+            type: Directory
+          {{- end }}
+        {{- end }}
         - name: data
           persistentVolumeClaim:
             claimName: {{ .Release.Name }}-data

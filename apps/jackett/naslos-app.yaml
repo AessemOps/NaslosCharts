@@ -4,7 +4,7 @@ description: Indexer proxy for the *arr apps, with all traffic routed through gl
 category: media
 icon: "Jk"
 website: https://github.com/Jackett/Jackett
-version: 0.1.6
+version: 0.1.7
 capabilities: [env]
 tags: [indexers, vpn]
 # gluetun needs NET_ADMIN, which PSA baseline forbids; install into naslos-apps-priv.
@@ -23,7 +23,7 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
     vpn_provider:
       type: string
       title: VPN provider
@@ -57,7 +57,7 @@ schema:
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
   vpn_provider: ""
   vpn_type: wireguard
   vpn_wireguardPrivateKey: ""

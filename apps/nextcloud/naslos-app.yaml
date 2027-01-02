@@ -4,7 +4,7 @@ description: Self-hosted file sync and collaboration platform with a bundled Mar
 category: productivity
 icon: "NC"
 website: https://nextcloud.com
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [files, sync, collaboration, cloud]
 schema:

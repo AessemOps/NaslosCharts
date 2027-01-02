@@ -4,7 +4,7 @@ description: Recipe manager and meal planner for your household.
 category: productivity
 icon: Me
 website: https://mealie.io
-version: 0.1.1
+version: 0.1.2
 capabilities:
 - env
 tags:
@@ -36,7 +36,7 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
   required:
   - timezone
   - baseUrl
@@ -45,7 +45,7 @@ defaultValues:
   baseUrl: http://localhost:9000
   allowSignup: false
   puid: 1000
-  pgid: 1000
+  pgid: 10000
 services:
 - name: '{{ .Release.Name }}'
   port: 9000

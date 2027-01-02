@@ -2,7 +2,7 @@ apiVersion: v2
 name: slink
 description: Slink self-hosted image sharing platform
 type: application
-version: 0.1.1
+version: 0.1.2
 appVersion: "latest"
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/slink.png
 home: https://docs.slinkapp.io

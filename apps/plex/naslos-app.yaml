@@ -4,7 +4,7 @@ description: Plex Media Server for movies, shows, music and live TV.
 category: media
 icon: "Px"
 website: https://www.plex.tv
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [media, streaming, plex]
 schema:
@@ -21,7 +21,7 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
     plexClaim:
       type: string
       title: Plex claim token
@@ -35,7 +35,7 @@ schema:
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
   plexClaim: ""
 services:
   - name: "{{ .Release.Name }}"

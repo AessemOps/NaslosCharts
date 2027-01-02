@@ -2,7 +2,7 @@ apiVersion: v2
 name: sabnzbd
 description: Usenet download client with a web interface
 type: application
-version: 0.1.1
+version: 0.1.2
 appVersion: "latest"
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/sabnzbd.png
 home: https://sabnzbd.org

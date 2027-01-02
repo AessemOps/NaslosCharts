@@ -5,7 +5,7 @@ image:
 
 timezone: Etc/UTC
 puid: 1000
-pgid: 1000
+pgid: 10000
 
 # Public URL of the app. Share links, emails and image URLs are built from it,
 # so set it to the app's real address (for example https://mealie.example.com).
