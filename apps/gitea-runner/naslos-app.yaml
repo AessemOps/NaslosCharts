@@ -52,7 +52,7 @@ defaultValues:
 services: []
 exposure:
   subdomain: ""
-  tls: true
+  tls: false
   auth: false
   localOnly: false
-  internet: false
+  internet: true

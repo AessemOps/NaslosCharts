@@ -82,7 +82,7 @@ services:
     scheme: http
 exposure:
   subdomain: qbittorrent
-  tls: true
+  tls: false
   auth: false
   localOnly: false
-  internet: false
+  internet: true

@@ -49,4 +49,4 @@ exposure:
   tls: true
   auth: true
   localOnly: false
-  internet: false
+  internet: true

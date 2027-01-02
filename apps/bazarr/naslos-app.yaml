@@ -37,4 +37,4 @@ exposure:
   # Bazarr ships without authentication enabled by default; keep Authelia in front.
   auth: true
   localOnly: false
-  internet: false
+  internet: true

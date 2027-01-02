@@ -32,4 +32,4 @@ exposure:
   tls: true
   auth: false
   localOnly: true
-  internet: false
+  internet: true

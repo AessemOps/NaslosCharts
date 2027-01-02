@@ -70,8 +70,8 @@ services:
     scheme: http
 exposure:
   subdomain: jackett
-  tls: true
+  tls: false
   # Jackett ships without a login password by default; keep Authelia in front.
   auth: true
   localOnly: false
-  internet: false
+  internet: true

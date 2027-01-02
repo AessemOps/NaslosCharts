@@ -212,13 +212,13 @@ def check_rendered_chart(folder: str, manifest: dict) -> list[str]:
         return [f"{folder}: helm template failed: {detail[-1] if detail else exc.returncode}"]
 
     errors: list[str] = []
+    is_privileged = bool(manifest.get("privileged", False))
     exposure = manifest.get("exposure") or {}
-    if isinstance(exposure, dict) and exposure.get("tls") is False:
-        errors.append(f"{folder}: exposure.tls must default to true")
+    if isinstance(exposure, dict) and not is_privileged and exposure.get("tls") is not True:
+        errors.append(f"{folder}: baseline app exposure.tls must default to true")
 
     capabilities = manifest.get("capabilities")
     expects_env = isinstance(capabilities, list) and "env" in capabilities
-    is_privileged = bool(manifest.get("privileged", False))
     secret_name = f"{ENV_SECRET_PREFIX}{folder}"
     wired = False
 

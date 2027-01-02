@@ -26,4 +26,4 @@ exposure:
   tls: true
   auth: true
   localOnly: true
-  internet: false
+  internet: true
