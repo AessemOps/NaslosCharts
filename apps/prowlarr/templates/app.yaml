@@ -137,9 +137,7 @@ spec:
         {{- end }}
         {{- else }}
         - name: data
-          hostPath:
-            path: {{ .Values.hostPath | quote }}
-            type: Directory
+          emptyDir: {}
         {{- end }}
         - name: tun
           hostPath:

@@ -4,7 +4,7 @@ description: Indexer proxy for the *arr apps, with all traffic routed through gl
 category: media
 icon: "Jk"
 website: https://github.com/Jackett/Jackett
-version: 0.1.4
+version: 0.1.5
 capabilities: [env]
 tags: [indexers, vpn]
 # gluetun needs NET_ADMIN, which PSA baseline forbids; install into naslos-apps-priv.
@@ -71,6 +71,7 @@ services:
 exposure:
   subdomain: jackett
   tls: false
-  auth: false
+  # Jackett ships without a login password by default; keep Authelia in front.
+  auth: true
   localOnly: false
   internet: true

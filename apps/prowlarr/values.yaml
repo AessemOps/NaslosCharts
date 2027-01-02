@@ -42,11 +42,9 @@ flaresolverr:
       cpu: "1"
       memory: 2Gi
 
-hostPath: /var/mnt
-
 # Datasets attached by the platform: one entry per selected managed dataset,
-# each mounted at /datasets/<name>. When empty, the chart keeps the hostPath
-# fallback above.
+# each mounted at /datasets/<name>. When empty, the chart mounts an isolated
+# emptyDir at /data instead of exposing a host path.
 datasets: []
 
 persistence:

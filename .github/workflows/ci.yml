@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    name: Catalog contract & schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --no-cache-dir pyyaml jsonschema
+
+      - uses: azure/setup-helm@v4
+
+      - name: Validate manifests, schema, and chart contract
+        run: python3 scripts/check-contract.py --require-jsonschema
+
+  helm-lint-and-kubeconform:
+    name: Helm lint & kubeconform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/setup-helm@v4
+
+      - name: Install kubeconform
+        env:
+          KUBECONFORM_VERSION: v0.6.7
+        run: |
+          curl -fsSL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin kubeconform
+          kubeconform -v
+
+      - name: Lint all charts
+        run: |
+          set -euo pipefail
+          for chart in apps/*; do
+            [ -f "$chart/Chart.yaml" ] || continue
+            helm lint "$chart"
+          done
+
+      - name: Render charts and validate Kubernetes schemas
+        run: |
+          set -euo pipefail
+          mkdir -p rendered
+          for chart in apps/*; do
+            [ -f "$chart/Chart.yaml" ] || continue
+            name=$(basename "$chart")
+            helm template "$name" "$chart" -n naslos-app-1 > "rendered/${name}.yaml"
+          done
+          kubeconform -strict -summary -kubernetes-version 1.32.0 rendered/
+
+  trivy-config:
+    name: Trivy config scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/setup-helm@v4
+
+      - name: Render all charts
+        run: |
+          set -euo pipefail
+          mkdir -p rendered
+          for chart in apps/*; do
+            [ -f "$chart/Chart.yaml" ] || continue
+            name=$(basename "$chart")
+            helm template "$name" "$chart" -n naslos-app-1 > "rendered/${name}.yaml"
+          done
+
+      - name: Install Trivy
+        run: |
+          set -euo pipefail
+          if ! command -v trivy >/dev/null 2>&1; then
+            version=0.76.1
+            base="https://github.com/aquasecurity/trivy/releases/download/v${version}"
+            tarball="trivy_${version}_Linux-64bit.tar.gz"
+            curl -fsSL -o "$tarball" "${base}/${tarball}"
+            curl -fsSL -o trivy_checksums.txt "${base}/trivy_${version}_checksums.txt"
+            grep " ${tarball}\$" trivy_checksums.txt | sha256sum -c -
+            tar -xzf "$tarball" trivy
+            mkdir -p "$RUNNER_TEMP/bin"
+            install -m 0755 trivy "$RUNNER_TEMP/bin/trivy"
+            echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Scan rendered manifests with Trivy
+        run: trivy config --severity CRITICAL --exit-code 1 rendered

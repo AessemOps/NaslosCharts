@@ -142,10 +142,11 @@ points at a missing branch reports an error for that source.
   `local-path`; leave `storageClassName` empty).
 - Set `securityContext` sanely. LinuxServer images expect `PUID`/`PGID`/`TZ`
   environment variables and run as root, then drop privileges.
-- Do not set `hostNetwork`, `hostPID`, or `hostIPC`; PSA baseline rejects them.
-  Media directories are mounted with `hostPath` (allowed under baseline). A pod
-  that needs extra capabilities goes to the privileged namespace
-  (`privileged: true`).
+- Do not set `hostNetwork`, `hostPID`, `hostIPC`, or `hostPath` volumes in a
+  baseline chart; PSA `baseline` rejects them all. Datasets are attached as
+  PVCs (via `.claim`) for baseline apps. A pod that needs `hostPath` or extra
+  capabilities (such as `NET_ADMIN` or `/dev/net/tun`) goes to the privileged
+  namespace (`privileged: true`).
 - Prefer TCP readiness and liveness probes on the app port.
 
 ## Environment variables
@@ -263,26 +264,30 @@ The shared `security-headers` middleware intentionally omits
   clear of the chart's own volumes. **Never trust client input for
   `datasets`**: the API strips and re-injects it.
 
-- **Legacy single-dataset fallback:** when no dataset is attached the chart
-  must keep working with its current volume. Baseline charts fall back to
-  `datasetsClaim` (default `naslos-datasets`, the static RWX PVC backed by
-  `apps.datasets.hostPath`); privileged charts fall back to `hostPath` (default
-  `/var/mnt`). Keep each chart's existing mount path (`/data`, `/books`,
-  `/audiobooks`, `/files`, `/games`, `/downloads`, …) in the `else` branch.
+- **Empty-datasets fallback:** when no dataset is attached the chart must keep
+  working with its default mount path (`/data`, `/books`, `/audiobooks`,
+  `/files`, `/games`, `/downloads`, …) in the `else` branch. Baseline charts
+  fall back to `datasetsClaim` (default `naslos-datasets`, the static RWX PVC
+  backed by `apps.datasets.hostPath`); privileged charts fall back to an
+  isolated `emptyDir: {}` and MUST NOT default to `hostPath: /var/mnt` (which
+  would expose the entire ZFS pool root).
 - **Privileged apps** (`privileged: true`, e.g. gluetun VPN sidecars) run in
-  `naslos-apps-priv`, where PSA allows `hostPath`; they may mount the dataset
-  host path directly.
+  `naslos-apps-priv`, where PSA `privileged` allows `hostPath`; they may mount
+  `/dev/net/tun` and platform-injected dataset host paths.
 - Apps in `naslos-apps` can reach each other and `naslos-apps-priv`; the
   platform supplies the network policy.
-- Do not declare a `hostPath` volume in a managed app chart. The pod is
-  rejected with "violates PodSecurity baseline: hostPath volumes".
+- Do not declare a `hostPath` volume in a baseline (`privileged: false`) app
+  chart. Kubernetes Pod Security Admission (`baseline`) forbids `hostPath`
+  volumes and rejects the pod with `violates PodSecurity baseline: hostPath
+  volumes`.
 
 ## Privileged apps (VPN sidecars)
 
-PSA `baseline` permits `hostPath` and root but forbids adding capabilities such
-as `NET_ADMIN`. A VPN sidecar (gluetun) needs `NET_ADMIN` and `/dev/net/tun`,
-so these apps set `privileged: true`, which installs them into the separate
-`naslos-apps-priv` namespace (PSA `privileged`).
+PSA `baseline` permits running as root, but forbids `hostPath` volumes and
+extra capabilities such as `NET_ADMIN`. A VPN sidecar (gluetun) needs both
+`NET_ADMIN` and a `hostPath` mount for `/dev/net/tun`, so these apps set
+`privileged: true`, which installs them into the separate `naslos-apps-priv`
+namespace (PSA `privileged`).
 
 Pattern used by `prowlarr` and `qbittorrent`:
 
@@ -335,9 +340,12 @@ repo on a name collision.
 
 Before opening a PR:
 
-1. `python3 scripts/check-contract.py` runs the manifest, version, and service
-   checks plus a `helm template` render of every chart declaring
-   `capabilities: [env]`. It must print `catalog contract: N app(s) OK`.
+1. `python3 scripts/check-contract.py` validates every `naslos-app.yaml`
+   against `schemas/naslos-app.schema.json`, checks version parity, service
+   rules, and template security invariants (no `0.0.0.0:2375` dind bind, no
+   `/var/mnt` `hostPath` default, no `hostPath` on baseline charts), and
+   renders every chart with `helm template`. It must print
+   `catalog contract: N app(s) OK`.
 2. `helm lint apps/<name>` passes.
 3. `helm template <name> apps/<name>` renders. Optionally,
    `kubectl apply --dry-run=server` against a cluster with the CRDs installed.
