@@ -9,12 +9,12 @@ trustedDomain: nextcloud.local
 
 # Initial admin account created on first start.
 adminUser: admin
-adminPassword: nextcloud-admin-change-me
+adminPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 phpMemoryLimit: 512M
 
 # Password for the bundled MariaDB user.
-mariadbPassword: nextcloud-change-me
-mariadbRootPassword: nextcloud-root-change-me
+mariadbPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+mariadbRootPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 mariadb:
   image: mariadb:11

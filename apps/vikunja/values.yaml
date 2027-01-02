@@ -9,7 +9,7 @@ timezone: Etc/UTC
 publicUrl: https://vikunja.local
 
 # Secret used to sign tokens. Change the default before exposing the app.
-jwtSecret: vikunja-change-me
+jwtSecret: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Allow visitors to register. The first registered user becomes the admin;
 # turn registration off after that by reinstalling with

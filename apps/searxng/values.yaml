@@ -4,7 +4,7 @@ image:
   pullPolicy: IfNotPresent
 
 # Change this before exposing SearXNG: it signs the session cookie.
-secretKey: change-me-naslos-searxng
+secretKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Authelia's session cookie name. The Preferences link is rendered only when
 # this cookie is present; the page itself is guarded by the app's

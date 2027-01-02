@@ -7,7 +7,7 @@ timezone: Etc/UTC
 
 # Set explicitly so the first start does not print a random SuperUser password
 # to the container log. The SuperUser account is used to manage channels/ACLs.
-superuserPassword: mumble-change-me
+superuserPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 persistence:
   data:

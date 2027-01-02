@@ -4,7 +4,7 @@ description: Self-hosted AI chat interface for Ollama and OpenAI-compatible mode
 category: development
 icon: "OW"
 website: https://openwebui.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [ai, chat, llm, ollama]
 schema:
@@ -25,7 +25,7 @@ schema:
       title: Session secret
       format: password
       description: Signing key for sessions. Keep it stable, change the default, and rotate only if you accept that users are logged out.
-      default: open-webui-change-me
+      default: ""
     adminEmail:
       type: string
       title: Admin email
@@ -38,7 +38,7 @@ schema:
       description: >-
         Password for the initial administrator account. At least 8 characters.
         Only used on first start; change it again in the app.
-      default: open-webui-change-me
+      default: ""
     publicUrl:
       type: string
       title: Public URL
@@ -56,9 +56,9 @@ schema:
   required: [secretKey, adminEmail, adminPassword, publicUrl]
 defaultValues:
   ollamaUrl: ""
-  secretKey: open-webui-change-me
+  secretKey: ""
   adminEmail: admin@example.com
-  adminPassword: open-webui-change-me
+  adminPassword: ""
   publicUrl: https://chat.local
   enableSignup: false
   timezone: Etc/UTC

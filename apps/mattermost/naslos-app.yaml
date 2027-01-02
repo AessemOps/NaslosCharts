@@ -4,7 +4,7 @@ description: Self-hosted team messaging and collaboration with a bundled Postgre
 category: productivity
 icon: "MM"
 website: https://mattermost.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [chat, messaging, collaboration, teams]
 schema:
@@ -20,11 +20,11 @@ schema:
       title: Database password
       format: password
       description: Password for the bundled PostgreSQL user. Avoid URI-reserved characters.
-      default: mattermost-change-me
+      default: ""
   required: [siteUrl, postgresPassword]
 defaultValues:
   siteUrl: http://localhost:8065
-  postgresPassword: mattermost-change-me
+  postgresPassword: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 8065

@@ -4,7 +4,7 @@ description: Low-latency open-source voice chat server.
 category: networking
 icon: "Mu"
 website: https://www.mumble.info
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [voice, chat, networking]
 schema:
@@ -19,15 +19,15 @@ schema:
       title: SuperUser password
       format: password
       description: Password for the Mumble SuperUser administrator account.
-      default: mumble-change-me
+      default: ""
   required: [timezone, superuserPassword]
 defaultValues:
   timezone: Etc/UTC
-  superuserPassword: mumble-change-me
+  superuserPassword: ""
 services: []
 exposure:
   subdomain: ""
-  tls: false
+  tls: true
   auth: false
   localOnly: false
   internet: true

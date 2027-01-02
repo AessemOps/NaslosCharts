@@ -4,7 +4,7 @@ description: Uptime and status monitoring with alerts and public status pages.
 category: networking
 icon: "UK"
 website: https://uptime.kuma.pet
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [monitoring, uptime, alerts]
 schema:
@@ -26,4 +26,4 @@ exposure:
   tls: true
   auth: false
   localOnly: false
-  internet: true
+  internet: false

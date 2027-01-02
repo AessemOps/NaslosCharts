@@ -38,14 +38,22 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: postgres
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.postgres.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: POSTGRES_DB, value: "{{ .Values.postgres.database }}" }
             - { name: POSTGRES_USER, value: "{{ .Values.postgres.user }}" }
-            - { name: POSTGRES_PASSWORD, value: {{ .Values.dbPassword | quote }} }
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: dbPassword }
             - { name: TZ, value: "{{ .Values.timezone }}" }
           ports:
             - { name: postgres, containerPort: 5432 }
@@ -111,8 +119,14 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: miniflux
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -123,7 +137,9 @@ spec:
             - { name: RUN_MIGRATIONS, value: "1" }
             - { name: CREATE_ADMIN, value: "1" }
             - { name: ADMIN_USERNAME, value: "{{ .Values.adminUsername }}" }
-            - { name: ADMIN_PASSWORD, value: {{ .Values.adminPassword | quote }} }
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: adminPassword }
             - { name: BASE_URL, value: {{ .Values.baseUrl | quote }} }
             - { name: LISTEN_ADDR, value: "0.0.0.0:8080" }
             - { name: POLLING_FREQUENCY, value: "{{ .Values.pollingFrequency }}" }

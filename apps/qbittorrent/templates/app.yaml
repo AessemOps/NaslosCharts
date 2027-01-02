@@ -36,11 +36,16 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: {{ .Values.pgid }}
       {{- if .Values.vuetorrent }}
       initContainers:
         - name: vuetorrent-install
+          securityContext:
+            allowPrivilegeEscalation: false
           image: busybox:1.36
           command: ["sh", "-c"]
           args:
@@ -52,12 +57,20 @@ spec:
               cp -a vuetorrent/. /vuetorrent/
           volumeMounts:
             - { name: vuetorrent, mountPath: /vuetorrent }
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
       {{- end }}
       containers:
         - name: gluetun
           image: "{{ .Values.vpnImage }}"
           imagePullPolicy: IfNotPresent
           securityContext:
+            allowPrivilegeEscalation: false
             capabilities:
               add: ["NET_ADMIN"]
           env:
@@ -77,7 +90,22 @@ spec:
             tcpSocket: { port: 8000 }
             initialDelaySeconds: 5
             periodSeconds: 15
+          livenessProbe:
+            exec:
+              command: ["/gluetun-entrypoint", "healthcheck"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
         - name: qbittorrent
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:

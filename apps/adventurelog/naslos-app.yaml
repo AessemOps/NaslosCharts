@@ -4,7 +4,7 @@ description: Track trips, places and travel memories in a private journal.
 category: productivity
 icon: "AL"
 website: https://adventurelog.app
-version: 0.1.2
+version: 0.1.3
 capabilities: [env]
 tags: [travel, journal, maps]
 schema:
@@ -24,12 +24,12 @@ schema:
       title: Database password
       format: password
       description: Password for the bundled PostgreSQL database.
-      default: adventure-change-me
+      default: ""
   required: [timezone, siteUrl, postgresPassword]
 defaultValues:
   timezone: Etc/UTC
   siteUrl: http://localhost:8015
-  postgresPassword: adventure-change-me
+  postgresPassword: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 80

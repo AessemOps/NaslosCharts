@@ -52,10 +52,15 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: stirling-pdf
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -64,7 +69,9 @@ spec:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: SECURITY_ENABLELOGIN, value: "{{ .Values.enableLogin }}" }
             - { name: SECURITY_INITIALLOGIN_USERNAME, value: "{{ .Values.adminUsername }}" }
-            - { name: SECURITY_INITIALLOGIN_PASSWORD, value: {{ .Values.adminPassword | quote }} }
+            - name: SECURITY_INITIALLOGIN_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: adminPassword }
             - { name: SYSTEM_DEFAULTLOCALE, value: "{{ .Values.locale }}" }
           ports:
             - { name: http, containerPort: 8080 }

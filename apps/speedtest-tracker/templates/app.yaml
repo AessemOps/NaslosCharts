@@ -36,10 +36,15 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: {{ .Values.pgid }}
       containers:
         - name: speedtest-tracker
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -48,7 +53,9 @@ spec:
             - { name: PUID, value: "{{ .Values.puid }}" }
             - { name: PGID, value: "{{ .Values.pgid }}" }
             - { name: TZ, value: "{{ .Values.timezone }}" }
-            - { name: APP_KEY, value: "{{ .Values.appKey }}" }
+            - name: APP_KEY
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: appKey }
             - { name: APP_URL, value: "{{ .Values.appUrl }}" }
             - { name: DB_CONNECTION, value: "sqlite" }
             - { name: DISPLAY_TIMEZONE, value: "{{ .Values.displayTimezone }}" }

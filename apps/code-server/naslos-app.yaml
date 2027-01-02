@@ -4,7 +4,7 @@ description: VS Code in the browser with a persistent workspace and terminal.
 category: development
 icon: "CS"
 website: https://coder.com/docs/code-server
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [ide, development, editor]
 schema:
@@ -27,7 +27,7 @@ schema:
       title: Password
       description: Password for the code-server web login.
       format: password
-      default: code-server-change-me
+      default: ""
     sudoPassword:
       type: string
       title: Sudo password
@@ -39,7 +39,7 @@ defaultValues:
   timezone: Etc/UTC
   puid: 1000
   pgid: 1000
-  password: code-server-change-me
+  password: ""
   sudoPassword: ""
 services:
   - name: "{{ .Release.Name }}"
@@ -50,4 +50,4 @@ exposure:
   tls: true
   auth: true
   localOnly: false
-  internet: true
+  internet: false

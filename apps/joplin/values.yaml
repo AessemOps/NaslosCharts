@@ -7,7 +7,7 @@ image:
 siteUrl: http://localhost:22300
 
 # Password for the bundled PostgreSQL user.
-postgresPassword: joplin-change-me
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: postgres:16-alpine

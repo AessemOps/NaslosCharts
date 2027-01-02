@@ -13,9 +13,9 @@ timezone: Etc/UTC
 
 # NextAuth URL; Linkwarden expects the /api/v1/auth suffix.
 siteUrl: http://localhost:3000/api/v1/auth
-nextAuthSecret: linkwarden-change-me-linkwarden-change-me
-postgresPassword: linkwarden-change-me
-meiliMasterKey: linkwarden-change-me
+nextAuthSecret: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+meiliMasterKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: postgres:16-alpine

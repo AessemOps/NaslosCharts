@@ -38,16 +38,25 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: redis
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 999
       containers:
         - name: redis
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.redis.image }}"
           imagePullPolicy: IfNotPresent
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: redisPassword }
           command:
             - redis-server
             - --requirepass
-            - {{ .Values.redisPassword | quote }}
+            - "$(REDIS_PASSWORD)"
             - --maxmemory
             - 256mb
             - --maxmemory-policy
@@ -117,13 +126,23 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: redis-rest
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: redis-rest
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.redisRest.image }}"
           imagePullPolicy: IfNotPresent
           env:
-            - { name: SRH_TOKEN, value: {{ .Values.redisToken | quote }} }
-            - { name: SRH_CONNECTION_STRING, value: "redis://:{{ .Values.redisPassword | urlquery }}@{{ .Release.Name }}-redis:6379" }
+            - name: SRH_TOKEN
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: redisToken }
+            - name: SRH_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: srhConnectionString }
           ports:
             - { name: http, containerPort: 80 }
           readinessProbe:
@@ -183,14 +202,24 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: ais-relay
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: ais-relay
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.aisRelay.image }}"
           imagePullPolicy: IfNotPresent
           env:
-            - { name: RELAY_SHARED_SECRET, value: {{ .Values.relaySharedSecret | quote }} }
+            - name: RELAY_SHARED_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: relaySharedSecret }
             - { name: UPSTASH_REDIS_REST_URL, value: "http://{{ .Release.Name }}-redis-rest:80" }
-            - { name: UPSTASH_REDIS_REST_TOKEN, value: {{ .Values.redisToken | quote }} }
+            - name: UPSTASH_REDIS_REST_TOKEN
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: redisToken }
             - { name: UPSTASH_ALLOW_INSECURE_HTTP, value: "true" }
             - { name: API_BASE_URL, value: "http://{{ .Release.Name }}:{{ .Values.service.port }}" }
             - { name: PORT, value: "3004" }
@@ -255,8 +284,14 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: worldmonitor
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -264,13 +299,19 @@ spec:
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: UPSTASH_REDIS_REST_URL, value: "http://{{ .Release.Name }}-redis-rest:80" }
-            - { name: UPSTASH_REDIS_REST_TOKEN, value: {{ .Values.redisToken | quote }} }
-            - { name: WM_SESSION_SECRET, value: {{ .Values.sessionSecret | quote }} }
+            - name: UPSTASH_REDIS_REST_TOKEN
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: redisToken }
+            - name: WM_SESSION_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: sessionSecret }
             - { name: LOCAL_API_PORT, value: "46123" }
             - { name: LOCAL_API_MODE, value: "docker" }
             - { name: LOCAL_API_CLOUD_FALLBACK, value: "false" }
             - { name: WS_RELAY_URL, value: "http://{{ .Release.Name }}-ais-relay:3004" }
-            - { name: RELAY_SHARED_SECRET, value: {{ .Values.relaySharedSecret | quote }} }
+            - name: RELAY_SHARED_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: relaySharedSecret }
             - { name: WORLDMONITOR_PUBLIC_HTTPS, value: "1" }
           ports:
             - { name: http, containerPort: 8080 }

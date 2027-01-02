@@ -123,14 +123,22 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: postgres
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.postgres.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: POSTGRES_DB, value: "{{ .Values.postgres.database }}" }
             - { name: POSTGRES_USER, value: "{{ .Values.postgres.user }}" }
-            - { name: POSTGRES_PASSWORD, value: {{ .Values.postgresPassword | quote }} }
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: postgresPassword }
           ports:
             - { name: postgres, containerPort: 5432 }
           volumeMounts:
@@ -198,17 +206,24 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 2000
       containers:
         - name: mattermost
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: MM_SQLSETTINGS_DRIVERNAME, value: "postgres" }
-            - { name: MM_SQLSETTINGS_DATASOURCE, value: "postgres://{{ .Values.postgres.user }}:{{ .Values.postgresPassword | urlquery }}@{{ .Release.Name }}-postgres:5432/{{ .Values.postgres.database }}?sslmode=disable&connect_timeout=10" }
+            - name: MM_SQLSETTINGS_DATASOURCE
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: datasource }
             - { name: MM_SERVICESETTINGS_SITEURL, value: "{{ .Values.siteUrl }}" }
             - { name: MM_FILESETTINGS_DIRECTORY, value: "/mattermost/data" }
           ports:

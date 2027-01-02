@@ -4,7 +4,7 @@ description: All-in-one knowledge base, document and whiteboard workspace.
 category: productivity
 icon: "AF"
 website: https://affine.pro
-version: 0.1.2
+version: 0.1.3
 capabilities: [env]
 tags: [notes, knowledge-base, collaboration]
 schema:
@@ -24,19 +24,19 @@ schema:
       title: Database password
       format: password
       description: Password for the bundled PostgreSQL database.
-      default: affine-change-me
+      default: ""
   required: [timezone, externalUrl, postgresPassword]
 defaultValues:
   timezone: Etc/UTC
   externalUrl: "http://localhost:3010"
-  postgresPassword: affine-change-me
+  postgresPassword: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 3010
     scheme: http
 exposure:
   subdomain: affine
-  tls: false
+  tls: true
   auth: false
   localOnly: false
   internet: true

@@ -4,7 +4,7 @@ description: Self-hosted file sync and collaboration platform with a bundled Mar
 category: productivity
 icon: "NC"
 website: https://nextcloud.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [files, sync, collaboration, cloud]
 schema:
@@ -25,26 +25,26 @@ schema:
       title: Admin password
       format: password
       description: Password for the initial Nextcloud administrator account.
-      default: nextcloud-admin-change-me
+      default: ""
     mariadbPassword:
       type: string
       title: Database password
       format: password
       description: Password for the bundled MariaDB user.
-      default: nextcloud-change-me
+      default: ""
     mariadbRootPassword:
       type: string
       title: Database root password
       format: password
       description: Root password for the bundled MariaDB instance.
-      default: nextcloud-root-change-me
+      default: ""
   required: [trustedDomain, adminUser, adminPassword, mariadbPassword, mariadbRootPassword]
 defaultValues:
   trustedDomain: nextcloud.local
   adminUser: admin
-  adminPassword: nextcloud-admin-change-me
-  mariadbPassword: nextcloud-change-me
-  mariadbRootPassword: nextcloud-root-change-me
+  adminPassword: ""
+  mariadbPassword: ""
+  mariadbRootPassword: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 80

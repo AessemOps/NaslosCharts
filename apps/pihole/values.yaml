@@ -6,7 +6,7 @@ image:
 timezone: Etc/UTC
 
 # Password for the Pi-hole admin UI (FTLCONF_webserver_api_password).
-password: pihole-change-me
+password: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 persistence:
   # pihole.toml, the gravity database and other Pi-hole state.

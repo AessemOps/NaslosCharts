@@ -4,7 +4,7 @@ description: Self-hosted, privacy-first notes and memos with a lightweight web U
 category: productivity
 icon: "M"
 website: https://www.usememos.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [notes, memos, productivity]
 schema:

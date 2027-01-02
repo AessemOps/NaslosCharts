@@ -55,14 +55,22 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: postgres
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.postgres.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: POSTGRES_DB, value: "{{ .Values.postgres.database }}" }
             - { name: POSTGRES_USER, value: "{{ .Values.postgres.user }}" }
-            - { name: POSTGRES_PASSWORD, value: "{{ .Values.postgresPassword }}" }
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: postgresPassword }
             - { name: TZ, value: "{{ .Values.timezone }}" }
           ports:
             - { name: postgres, containerPort: 5432 }
@@ -78,6 +86,13 @@ spec:
               command: ["pg_isready", "-U", "{{ .Values.postgres.user }}", "-d", "{{ .Values.postgres.database }}"]
             initialDelaySeconds: 30
             periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
       volumes:
         - name: postgres-data
           persistentVolumeClaim:
@@ -126,13 +141,18 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
       {{- with .Values.gpuRuntimeClass }}
       runtimeClassName: {{ . | quote }}
       {{- end }}
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: blinko
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -142,8 +162,12 @@ spec:
             - { name: NODE_ENV, value: "production" }
             - { name: NEXTAUTH_URL, value: "{{ .Values.externalUrl }}" }
             - { name: NEXT_PUBLIC_BASE_URL, value: "{{ .Values.externalUrl }}" }
-            - { name: NEXTAUTH_SECRET, value: "{{ .Values.nextAuthSecret }}" }
-            - { name: DATABASE_URL, value: "postgresql://{{ .Values.postgres.user }}:{{ .Values.postgresPassword }}@{{ .Release.Name }}-postgres:5432/{{ .Values.postgres.database }}" }
+            - name: NEXTAUTH_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: nextAuthSecret }
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: databaseUrl }
           ports:
             - { name: http, containerPort: 1111 }
           volumeMounts:

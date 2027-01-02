@@ -5,8 +5,8 @@ image:
 
 timezone: Etc/UTC
 externalUrl: http://localhost:1111
-nextAuthSecret: change-me-blinko-nextauth-secret
-postgresPassword: blinko-change-me
+nextAuthSecret: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Optional GPU passthrough. Requires the NVIDIA device plugin on the node.
 gpuEnabled: false

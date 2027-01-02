@@ -4,7 +4,7 @@ description: Self-hosted task and project management with lists, boards and shar
 category: productivity
 icon: "Vk"
 website: https://vikunja.io
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [tasks, projects, todo]
 schema:
@@ -20,7 +20,7 @@ schema:
       title: JWT secret
       format: password
       description: Secret used to sign tokens. Change the default before exposing the app.
-      default: vikunja-change-me
+      default: ""
     enableRegistration:
       type: boolean
       title: Allow registration
@@ -33,7 +33,7 @@ schema:
   required: [publicUrl, jwtSecret, timezone]
 defaultValues:
   publicUrl: https://vikunja.local
-  jwtSecret: vikunja-change-me
+  jwtSecret: ""
   enableRegistration: true
   timezone: Etc/UTC
 services:

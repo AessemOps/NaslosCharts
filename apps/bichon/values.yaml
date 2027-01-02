@@ -5,7 +5,7 @@ image:
 
 timezone: Etc/UTC
 # Encrypts stored IMAP passwords and OAuth tokens. Change before first start.
-encryptPassword: change-me-bichon
+encryptPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 publicUrl: http://localhost:15630
 logLevel: info
 

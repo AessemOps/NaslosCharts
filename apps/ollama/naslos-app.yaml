@@ -4,7 +4,7 @@ description: Run local large language models and serve them over an OpenAI-compa
 category: development
 icon: "Ol"
 website: https://ollama.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [ai, llm, models, development]
 schema:
@@ -30,7 +30,7 @@ services:
     scheme: http
 exposure:
   subdomain: ""
-  tls: false
-  auth: false
-  localOnly: false
-  internet: true
+  tls: true
+  auth: true
+  localOnly: true
+  internet: false

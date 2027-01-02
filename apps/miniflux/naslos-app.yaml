@@ -4,7 +4,7 @@ description: Minimalist RSS and Atom feed reader with a bundled PostgreSQL datab
 category: productivity
 icon: "Mf"
 website: https://miniflux.app
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [rss, feeds, reader]
 schema:
@@ -25,13 +25,13 @@ schema:
       title: Admin password
       format: password
       description: Initial administrator password; only used on first start against an empty database.
-      default: miniflux-change-me
+      default: ""
     dbPassword:
       type: string
       title: Database password
       format: password
       description: Password for the bundled PostgreSQL database.
-      default: miniflux-change-me
+      default: ""
     pollingFrequency:
       type: integer
       title: Polling frequency
@@ -45,8 +45,8 @@ schema:
 defaultValues:
   baseUrl: https://miniflux.local
   adminUsername: admin
-  adminPassword: miniflux-change-me
-  dbPassword: miniflux-change-me
+  adminPassword: ""
+  dbPassword: ""
   pollingFrequency: 60
   timezone: Etc/UTC
 services:

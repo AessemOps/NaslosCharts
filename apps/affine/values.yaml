@@ -11,7 +11,7 @@ serverHost: ""
 serverHttps: false
 indexerEnabled: false
 # Password for the bundled PostgreSQL database.
-postgresPassword: affine-change-me
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: pgvector/pgvector:pg16

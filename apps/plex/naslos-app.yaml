@@ -4,7 +4,7 @@ description: Plex Media Server for movies, shows, music and live TV.
 category: media
 icon: "Px"
 website: https://www.plex.tv
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [media, streaming, plex]
 schema:

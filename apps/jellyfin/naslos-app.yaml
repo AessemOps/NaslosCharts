@@ -4,7 +4,7 @@ description: Free software media server for movies, shows, music and live TV.
 category: media
 icon: "J"
 website: https://jellyfin.org
-version: 0.1.4
+version: 0.1.5
 capabilities: [env]
 tags: [media, streaming]
 schema:
@@ -33,7 +33,7 @@ services:
     scheme: http
 exposure:
   subdomain: jellyfin
-  tls: false
+  tls: true
   auth: true
   localOnly: false
   internet: true

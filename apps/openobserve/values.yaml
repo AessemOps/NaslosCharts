@@ -10,7 +10,7 @@ timezone: Etc/UTC
 # special character, otherwise OpenObserve refuses to start. Changing these
 # later does not rotate the existing account.
 rootEmail: root@example.com
-rootPassword: openobserve-change-me-A1!
+rootPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Anonymous usage telemetry sent to zinclabs. Disable for a fully offline setup.
 telemetry: true

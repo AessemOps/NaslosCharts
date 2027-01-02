@@ -36,7 +36,10 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 2000
         runAsUser: 10000
         runAsGroup: 3000
@@ -51,7 +54,9 @@ spec:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: ZO_ROOT_USER_EMAIL, value: {{ .Values.rootEmail | quote }} }
-            - { name: ZO_ROOT_USER_PASSWORD, value: {{ .Values.rootPassword | quote }} }
+            - name: ZO_ROOT_USER_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: rootPassword }
             - { name: ZO_DATA_DIR, value: /data }
             - { name: ZO_LOCAL_MODE, value: "true" }
             - { name: ZO_LOCAL_MODE_STORAGE, value: disk }

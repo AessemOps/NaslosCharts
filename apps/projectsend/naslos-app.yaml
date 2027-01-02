@@ -4,7 +4,7 @@ description: Self-hosted client file sharing with per-client accounts and upload
 category: productivity
 icon: "PS"
 website: https://www.projectsend.org
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [files, sharing, clients]
 schema:
@@ -35,14 +35,14 @@ schema:
         Password for the bundled MariaDB user. Enter it in the ProjectSend setup
         wizard along with host <release>-mariadb, database projectsend and user
         projectsend.
-      default: projectsend-change-me
+      default: ""
   required: [timezone, puid, pgid, mariadbPassword]
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
   pgid: 1000
   maxUploadMb: 5000
-  mariadbPassword: projectsend-change-me
+  mariadbPassword: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 80

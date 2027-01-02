@@ -36,12 +36,17 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
       containers:
         - name: bichon
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -49,7 +54,9 @@ spec:
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: BICHON_ROOT_DIR, value: "/data" }
-            - { name: BICHON_ENCRYPT_PASSWORD, value: "{{ .Values.encryptPassword }}" }
+            - name: BICHON_ENCRYPT_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: encryptPassword }
             - { name: BICHON_PUBLIC_URL, value: "{{ .Values.publicUrl }}" }
             - { name: BICHON_LOG_LEVEL, value: "{{ .Values.logLevel }}" }
           ports:

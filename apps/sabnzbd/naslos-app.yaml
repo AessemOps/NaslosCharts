@@ -4,7 +4,7 @@ description: Usenet download client with a web interface and post-processing.
 category: media
 icon: "SZ"
 website: https://sabnzbd.org
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [downloads, usenet, automation]
 schema:
@@ -35,7 +35,7 @@ exposure:
   # SABnzbd ships without a login until one is configured in its settings, so
   # keep Authelia in front of the route by default.
   subdomain: sabnzbd
-  tls: false
+  tls: true
   auth: true
   localOnly: false
-  internet: true
+  internet: false

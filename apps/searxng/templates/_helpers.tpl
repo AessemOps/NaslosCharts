@@ -9,7 +9,6 @@ values change must roll the pod.
 use_default_settings: true
 server:
   bind_address: "0.0.0.0:8080"
-  secret_key: {{ .Values.secretKey | quote }}
   limiter: false
   image_proxy: false
 search:

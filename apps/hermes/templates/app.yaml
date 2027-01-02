@@ -36,10 +36,15 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 10000
       containers:
         - name: hermes
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           args: ["gateway", "run"]
@@ -50,8 +55,12 @@ spec:
             - { name: HERMES_DASHBOARD, value: "1" }
             - { name: HERMES_DASHBOARD_HOST, value: "0.0.0.0" }
             - { name: HERMES_DASHBOARD_BASIC_AUTH_USERNAME, value: "{{ .Values.dashboardUsername }}" }
-            - { name: HERMES_DASHBOARD_BASIC_AUTH_PASSWORD, value: {{ .Values.dashboardPassword | quote }} }
-            - { name: HERMES_DASHBOARD_BASIC_AUTH_SECRET, value: {{ .Values.dashboardSecret | quote }} }
+            - name: HERMES_DASHBOARD_BASIC_AUTH_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: dashboardPassword }
+            - name: HERMES_DASHBOARD_BASIC_AUTH_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: dashboardSecret }
             - { name: HERMES_UID, value: "10000" }
             - { name: HERMES_GID, value: "10000" }
             {{- with .Values.apiServerKey }}

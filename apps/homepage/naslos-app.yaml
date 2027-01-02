@@ -4,7 +4,7 @@ description: Customizable homelab dashboard with service integrations and widget
 category: productivity
 icon: "Hp"
 website: https://gethomepage.dev
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [dashboard, homelab, widgets]
 schema:
@@ -44,4 +44,4 @@ exposure:
   tls: true
   auth: true
   localOnly: true
-  internet: true
+  internet: false

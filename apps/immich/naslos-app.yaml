@@ -4,7 +4,7 @@ description: Self-hosted photo and video backup with face recognition and mobile
 category: media
 icon: "I"
 website: https://immich.app
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [photos, videos, backup]
 schema:
@@ -15,14 +15,14 @@ schema:
       title: Database password
       format: password
       description: Password for the bundled Immich PostgreSQL database.
-      default: immich-change-me
+      default: ""
     timezone:
       type: string
       title: Timezone
       default: Etc/UTC
   required: [dbPassword]
 defaultValues:
-  dbPassword: immich-change-me
+  dbPassword: ""
   timezone: Etc/UTC
 services:
   - name: "{{ .Release.Name }}"

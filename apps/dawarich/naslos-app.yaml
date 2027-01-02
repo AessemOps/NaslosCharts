@@ -4,7 +4,7 @@ description: Self-hosted location history and trip tracker for your devices.
 category: productivity
 icon: "Dw"
 website: https://dawarich.app
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [location, maps, tracking, privacy]
 schema:
@@ -31,20 +31,20 @@ schema:
       title: Database password
       format: password
       description: Password for the bundled PostGIS database user postgres.
-      default: dawarich-change-me
+      default: ""
     secretKeyBase:
       type: string
       title: Secret key base
       format: password
       description: Signs cookies and encrypted attributes. Change this before exposing Dawarich.
-      default: dawarich-change-me-dawarich-change-me-dawarich-change-me
+      default: ""
   required: [timezone, applicationHosts, applicationProtocol, databasePassword, secretKeyBase]
 defaultValues:
   timezone: Etc/UTC
   applicationHosts: localhost,127.0.0.1
   applicationProtocol: https
-  databasePassword: dawarich-change-me
-  secretKeyBase: dawarich-change-me-dawarich-change-me-dawarich-change-me
+  databasePassword: ""
+  secretKeyBase: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 3000

@@ -4,7 +4,7 @@ description: Read and organize comics, manga and e-books in the browser.
 category: media
 icon: "Ka"
 website: https://www.kavitareader.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [books, comics, manga, library]
 schema:

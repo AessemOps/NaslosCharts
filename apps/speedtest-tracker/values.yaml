@@ -8,7 +8,7 @@ puid: 1000
 pgid: 1000
 
 # Required by the app. Replace with `echo "base64:$(openssl rand -base64 32)"`.
-appKey: "base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+appKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 # Public URL used for links in notifications, e.g. https://speedtest.example.com.
 appUrl: "http://localhost:8080"
 displayTimezone: Etc/UTC

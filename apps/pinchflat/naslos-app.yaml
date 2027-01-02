@@ -4,7 +4,7 @@ description: YouTube media manager that downloads channels and playlists.
 category: media
 icon: "Pf"
 website: https://github.com/kieraneglin/pinchflat
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [media, youtube, downloads]
 schema:
