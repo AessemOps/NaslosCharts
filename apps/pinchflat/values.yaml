@@ -27,3 +27,6 @@ resources:
   limits:
     cpu: "2"
     memory: 1Gi
+
+# Registered Naslos ZFS datasets attached to this app at /datasets/<name>.
+datasets: []

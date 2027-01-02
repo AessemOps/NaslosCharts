@@ -4,7 +4,7 @@ description: Self-hosted photo and video backup with face recognition and mobile
 category: media
 icon: "I"
 website: https://immich.app
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [photos, videos, backup]
 schema:

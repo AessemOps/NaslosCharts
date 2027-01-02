@@ -4,7 +4,7 @@ description: Subtitle manager that keeps Sonarr and Radarr libraries in sync.
 category: media
 icon: "Bz"
 website: https://www.bazarr.media
-version: 0.1.5
+version: 0.1.6
 capabilities: [env]
 tags: [media, subtitles, automation]
 schema:
@@ -21,12 +21,12 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
   required: [timezone, puid, pgid]
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
 services:
   - name: "{{ .Release.Name }}"
     port: 6767

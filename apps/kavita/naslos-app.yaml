@@ -4,7 +4,7 @@ description: Read and organize comics, manga and e-books in the browser.
 category: media
 icon: "Ka"
 website: https://www.kavitareader.com
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [books, comics, manga, library]
 schema:
@@ -21,12 +21,12 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
   required: [timezone, puid, pgid]
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
 services:
   - name: "{{ .Release.Name }}"
     port: 5000

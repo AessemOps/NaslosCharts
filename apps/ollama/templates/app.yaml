@@ -56,6 +56,9 @@ spec:
           ports:
             - { name: http, containerPort: 11434 }
           volumeMounts:
+            {{- range .Values.datasets }}
+            - { name: ds-{{ .name }}, mountPath: {{ .mountPath }} }
+            {{- end }}
             - { name: models, mountPath: /root/.ollama }
           readinessProbe:
             tcpSocket: { port: 11434 }
@@ -68,6 +71,17 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
+        {{- range .Values.datasets }}
+        - name: ds-{{ .name }}
+          {{- if .claim }}
+          persistentVolumeClaim:
+            claimName: {{ .claim }}
+          {{- else }}
+          hostPath:
+            path: {{ .hostPath | quote }}
+            type: Directory
+          {{- end }}
+        {{- end }}
         - name: models
           persistentVolumeClaim:
             claimName: {{ .Release.Name }}-models

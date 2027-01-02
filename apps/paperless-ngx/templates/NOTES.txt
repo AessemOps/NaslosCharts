@@ -1,0 +1,13 @@
+{{ .Chart.Name }} ({{ .Release.Name }}) has been installed.
+
+Generated credentials are stored in Kubernetes Secret `{{ .Release.Name }}-secrets`:
+  kubectl -n {{ .Release.Namespace }} get secret {{ .Release.Name }}-secrets -o jsonpath='{.data}'
+
+{{- if .Values.datasets }}
+Attached Naslos ZFS datasets:
+{{- range .Values.datasets }}
+  - {{ .name }} -> {{ .mountPath }}
+{{- end }}
+{{- else }}
+No ZFS datasets attached yet. Attach registered datasets in Naslos -> Apps -> {{ .Release.Name }} to mount them under /datasets/<name>.
+{{- end }}

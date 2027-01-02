@@ -5,7 +5,7 @@ image:
 
 timezone: Etc/UTC
 puid: 1000
-pgid: 1000
+pgid: 10000
 
 # Host names Homepage accepts requests for. "*" is convenient for a homelab;
 # set the exact public host to reject spoofed Host headers.

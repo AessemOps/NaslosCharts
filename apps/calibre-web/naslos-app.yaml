@@ -4,7 +4,7 @@ description: Browse, read and manage your Calibre e-book library from a browser.
 category: media
 icon: "C"
 website: https://github.com/janeczku/calibre-web
-version: 0.1.4
+version: 0.1.5
 capabilities: [env]
 tags: [books, library]
 schema:
@@ -21,12 +21,12 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
   required: [timezone, puid, pgid]
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
 services:
   - name: "{{ .Release.Name }}"
     port: 8083

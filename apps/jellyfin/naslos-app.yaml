@@ -4,7 +4,7 @@ description: Free software media server for movies, shows, music and live TV.
 category: media
 icon: "J"
 website: https://jellyfin.org
-version: 0.1.5
+version: 0.1.6
 capabilities: [env]
 tags: [media, streaming]
 schema:
@@ -21,12 +21,12 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
   required: [timezone, puid, pgid]
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
 services:
   - name: "{{ .Release.Name }}"
     port: 8096

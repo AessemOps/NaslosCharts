@@ -4,7 +4,7 @@ description: Customizable homelab dashboard with service integrations and widget
 category: productivity
 icon: "Hp"
 website: https://gethomepage.dev
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [dashboard, homelab, widgets]
 schema:
@@ -24,7 +24,7 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
     timezone:
       type: string
       title: Timezone
@@ -33,7 +33,7 @@ schema:
 defaultValues:
   allowedHosts: "*"
   puid: 1000
-  pgid: 1000
+  pgid: 10000
   timezone: Etc/UTC
 services:
   - name: "{{ .Release.Name }}"

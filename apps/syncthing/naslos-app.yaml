@@ -4,7 +4,7 @@ description: Continuous peer-to-peer file synchronization for your devices.
 category: productivity
 icon: "St"
 website: https://syncthing.net
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [sync, files, peer-to-peer]
 schema:
@@ -21,12 +21,12 @@ schema:
     pgid:
       type: integer
       title: PGID
-      default: 1000
+      default: 10000
   required: [timezone, puid, pgid]
 defaultValues:
   timezone: Etc/UTC
   puid: 1000
-  pgid: 1000
+  pgid: 10000
 services:
   - name: "{{ .Release.Name }}"
     port: 8384

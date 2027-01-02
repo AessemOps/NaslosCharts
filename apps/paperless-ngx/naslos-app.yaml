@@ -4,7 +4,7 @@ description: Scan, index and archive documents with OCR and full-text search.
 category: productivity
 icon: "P"
 website: https://docs.paperless-ngx.com
-version: 0.1.1
+version: 0.1.2
 capabilities: [env]
 tags: [documents, ocr, archive]
 schema:

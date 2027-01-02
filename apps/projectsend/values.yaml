@@ -5,7 +5,7 @@ image:
 
 timezone: Etc/UTC
 puid: 1000
-pgid: 1000
+pgid: 10000
 
 # PHP upload limits. MAX_UPLOAD is the upload_max_filesize/post_max_size in
 # megabytes; PHP_MEMORY_LIMIT is the per-request memory limit.
@@ -47,3 +47,6 @@ resources:
   limits:
     cpu: "2"
     memory: 1Gi
+
+# Registered Naslos ZFS datasets attached to this app at /datasets/<name>.
+datasets: []

@@ -221,6 +221,9 @@ spec:
           ports:
             - { name: http, containerPort: 80 }
           volumeMounts:
+            {{- range .Values.datasets }}
+            - { name: ds-{{ .name }}, mountPath: {{ .mountPath }} }
+            {{- end }}
             - { name: config, mountPath: /config }
             - { name: uploads, mountPath: /data }
           readinessProbe:
@@ -234,6 +237,17 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
+        {{- range .Values.datasets }}
+        - name: ds-{{ .name }}
+          {{- if .claim }}
+          persistentVolumeClaim:
+            claimName: {{ .claim }}
+          {{- else }}
+          hostPath:
+            path: {{ .hostPath | quote }}
+            type: Directory
+          {{- end }}
+        {{- end }}
         - name: config
           persistentVolumeClaim:
             claimName: {{ .Release.Name }}-config

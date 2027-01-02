@@ -1,0 +1,10 @@
+{{ .Chart.Name }} ({{ .Release.Name }}) has been installed.
+
+{{- if .Values.datasets }}
+Attached Naslos ZFS datasets:
+{{- range .Values.datasets }}
+  - {{ .name }} -> {{ .mountPath }}
+{{- end }}
+{{- else }}
+No ZFS datasets attached yet. Attach registered datasets in Naslos -> Apps -> {{ .Release.Name }} to mount them under /datasets/<name>.
+{{- end }}
