@@ -58,9 +58,9 @@ def is_root_var_mnt(path: object) -> bool:
     if not isinstance(path, str):
         return False
     stripped = path.strip()
-    if not stripped:
+    if not stripped or not stripped.startswith("/"):
         return False
-    normalized = posixpath.normpath(stripped)
+    normalized = posixpath.normpath("/" + stripped.lstrip("/"))
     return normalized == "/var/mnt"
 
 
