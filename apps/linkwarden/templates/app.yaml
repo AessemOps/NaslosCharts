@@ -67,19 +67,29 @@ spec:
       app.kubernetes.io/component: postgres
   template:
     metadata:
+      annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: postgres
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.postgres.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: POSTGRES_DB, value: "{{ .Values.postgres.database }}" }
             - { name: POSTGRES_USER, value: "{{ .Values.postgres.user }}" }
-            - { name: POSTGRES_PASSWORD, value: {{ .Values.postgresPassword | quote }} }
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: postgresPassword }
             - { name: TZ, value: "{{ .Values.timezone }}" }
           ports:
             - { name: postgres, containerPort: 5432 }
@@ -138,20 +148,29 @@ spec:
       app.kubernetes.io/component: meilisearch
   template:
     metadata:
+      annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: meilisearch
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: meilisearch
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.meilisearch.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: MEILI_NO_ANALYTICS, value: "true" }
-            - { name: MEILI_MASTER_KEY, value: {{ .Values.meiliMasterKey | quote }} }
+            - name: MEILI_MASTER_KEY
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: meiliMasterKey }
             - { name: MEILI_ENV, value: "production" }
           ports:
             - { name: http, containerPort: 7700 }
@@ -209,26 +228,38 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: linkwarden
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
-            - { name: DATABASE_URL, value: "postgresql://{{ .Values.postgres.user }}:{{ .Values.postgresPassword | urlquery }}@{{ .Release.Name }}-postgres:5432/{{ .Values.postgres.database }}" }
-            - { name: NEXTAUTH_SECRET, value: {{ .Values.nextAuthSecret | quote }} }
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: databaseUrl }
+            - name: NEXTAUTH_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: nextAuthSecret }
             - { name: NEXTAUTH_URL, value: {{ .Values.siteUrl | quote }} }
             - { name: MEILI_HOST, value: "http://{{ .Release.Name }}-meilisearch:7700" }
-            - { name: MEILI_MASTER_KEY, value: {{ .Values.meiliMasterKey | quote }} }
+            - name: MEILI_MASTER_KEY
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: meiliMasterKey }
             - { name: STORAGE_FOLDER, value: /data/data }
             - { name: TZ, value: "{{ .Values.timezone }}" }
           ports:

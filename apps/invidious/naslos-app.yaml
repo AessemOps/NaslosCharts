@@ -4,7 +4,7 @@ description: Privacy-friendly YouTube frontend without ads or tracking.
 category: media
 icon: "In"
 website: https://invidious.io
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [video, youtube, privacy]
 schema:
@@ -20,13 +20,13 @@ schema:
       title: HMAC key
       format: password
       description: Random secret used for CSRF tokens and PubSubHubbub validation.
-      default: invidious-change-me
+      default: ""
     postgresPassword:
       type: string
       title: Database password
       format: password
       description: Password for the bundled PostgreSQL database.
-      default: invidious-change-me
+      default: ""
     timezone:
       type: string
       title: Timezone
@@ -34,8 +34,8 @@ schema:
   required: [domain, hmacKey, postgresPassword]
 defaultValues:
   domain: localhost
-  hmacKey: invidious-change-me
-  postgresPassword: invidious-change-me
+  hmacKey: ""
+  postgresPassword: ""
   timezone: Etc/UTC
 services:
   - name: "{{ .Release.Name }}"

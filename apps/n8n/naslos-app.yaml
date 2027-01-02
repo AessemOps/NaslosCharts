@@ -4,7 +4,7 @@ description: Workflow automation with a visual editor and hundreds of integratio
 category: productivity
 icon: "n8"
 website: https://n8n.io
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [automation, workflows, integrations]
 schema:

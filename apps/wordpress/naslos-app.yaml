@@ -4,7 +4,7 @@ description: Self-hosted publishing platform with a bundled MariaDB database.
 category: productivity
 icon: "WP"
 website: https://wordpress.org
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [website, blog, cms, publishing]
 schema:
@@ -15,17 +15,17 @@ schema:
       title: Database password
       format: password
       description: Password for the bundled MariaDB user.
-      default: wordpress-change-me
+      default: ""
     mariadbRootPassword:
       type: string
       title: Database root password
       format: password
       description: Root password for the bundled MariaDB instance.
-      default: wordpress-root-change-me
+      default: ""
   required: [mariadbPassword, mariadbRootPassword]
 defaultValues:
-  mariadbPassword: wordpress-change-me
-  mariadbRootPassword: wordpress-root-change-me
+  mariadbPassword: ""
+  mariadbRootPassword: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 80

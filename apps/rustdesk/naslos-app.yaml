@@ -4,7 +4,7 @@ description: Self-hosted RustDesk ID and relay servers for remote desktop access
 category: networking
 icon: "Rd"
 website: https://rustdesk.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [remote-desktop, relay, networking]
 schema:
@@ -23,7 +23,7 @@ defaultValues:
 services: []
 exposure:
   subdomain: ""
-  tls: false
+  tls: true
   auth: false
   localOnly: false
   internet: true

@@ -4,7 +4,7 @@ description: Self-hosted real-time global intelligence, news and infrastructure 
 category: productivity
 icon: "WM"
 website: https://www.worldmonitor.app
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [news, intelligence, dashboard, monitoring]
 schema:
@@ -19,32 +19,32 @@ schema:
       title: Redis password
       format: password
       description: Password for the bundled Redis server (requirepass).
-      default: worldmonitor-redis-change-me
+      default: ""
     redisToken:
       type: string
       title: Redis REST token
       format: password
       description: Shared token for the Redis REST proxy, app and AIS relay.
-      default: worldmonitor-token-change-me
+      default: ""
     relaySharedSecret:
       type: string
       title: Relay shared secret
       format: password
       description: Shared secret between the app and the AIS relay.
-      default: worldmonitor-relay-change-me
+      default: ""
     sessionSecret:
       type: string
       title: Session secret
       format: password
       description: Signs the app's session cookies.
-      default: worldmonitor-session-change-me-please
+      default: ""
   required: [timezone, redisPassword, redisToken, relaySharedSecret, sessionSecret]
 defaultValues:
   timezone: Etc/UTC
-  redisPassword: worldmonitor-redis-change-me
-  redisToken: worldmonitor-token-change-me
-  relaySharedSecret: worldmonitor-relay-change-me
-  sessionSecret: worldmonitor-session-change-me-please
+  redisPassword: ""
+  redisToken: ""
+  relaySharedSecret: ""
+  sessionSecret: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 3000

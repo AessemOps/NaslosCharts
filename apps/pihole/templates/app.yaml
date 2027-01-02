@@ -51,21 +51,30 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: pihole
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
-            - { name: FTLCONF_webserver_api_password, value: {{ .Values.password | quote }} }
+            - name: FTLCONF_webserver_api_password
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: password }
             - { name: FTLCONF_dns_listeningMode, value: "all" }
           ports:
             - { name: http, containerPort: 80, protocol: TCP }

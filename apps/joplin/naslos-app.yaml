@@ -4,7 +4,7 @@ description: Joplin note sync server with a bundled PostgreSQL database.
 category: productivity
 icon: "Jo"
 website: https://joplinapp.org
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [notes, sync, markdown]
 schema:
@@ -20,11 +20,11 @@ schema:
       title: Database password
       format: password
       description: Password for the bundled PostgreSQL user.
-      default: joplin-change-me
+      default: ""
   required: [siteUrl, postgresPassword]
 defaultValues:
   siteUrl: http://localhost:22300
-  postgresPassword: joplin-change-me
+  postgresPassword: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 22300

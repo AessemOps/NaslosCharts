@@ -10,7 +10,7 @@ machineLearning:
     storageClass: ""
 
 timezone: Etc/UTC
-dbPassword: immich-change-me
+dbPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   # Official Immich PostgreSQL image with VectorChord and pgvector.

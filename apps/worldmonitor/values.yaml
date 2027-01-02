@@ -20,10 +20,10 @@ timezone: Etc/UTC
 # REDIS_PASSWORD and REDIS_TOKEN from the upstream compose file. The token is
 # shared by the app, the AIS relay and the Redis REST proxy; the password is
 # the Redis server's --requirepass value.
-redisPassword: worldmonitor-redis-change-me
-redisToken: worldmonitor-token-change-me
-relaySharedSecret: worldmonitor-relay-change-me
-sessionSecret: worldmonitor-session-change-me-please
+redisPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+redisToken: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+relaySharedSecret: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+sessionSecret: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 service:
   port: 3000

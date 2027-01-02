@@ -4,7 +4,7 @@ description: Kanban project management with SQLite storage. First login is admin
 category: productivity
 icon: "K"
 website: https://kanboard.org
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [kanban, projects, tasks]
 schema:

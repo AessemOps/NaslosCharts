@@ -31,15 +31,21 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: open-webui
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -48,9 +54,13 @@ spec:
             {{- with .Values.ollamaUrl }}
             - { name: OLLAMA_BASE_URL, value: {{ . | quote }} }
             {{- end }}
-            - { name: WEBUI_SECRET_KEY, value: {{ .Values.secretKey | quote }} }
+            - name: WEBUI_SECRET_KEY
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: secretKey }
             - { name: WEBUI_ADMIN_EMAIL, value: {{ .Values.adminEmail | quote }} }
-            - { name: WEBUI_ADMIN_PASSWORD, value: {{ .Values.adminPassword | quote }} }
+            - name: WEBUI_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: adminPassword }
             - { name: WEBUI_URL, value: {{ .Values.publicUrl | quote }} }
             - { name: ENABLE_SIGNUP, value: "{{ .Values.enableSignup }}" }
             - { name: WEBUI_AUTH, value: "true" }

@@ -4,8 +4,8 @@ image:
   pullPolicy: IfNotPresent
 
 timezone: Etc/UTC
-appEncryptionKey: change-me-calagopus-encryption-key
-postgresPassword: calagopus-change-me
+appEncryptionKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: ghcr.io/calagopus/pgautoupgrade:18-alpine

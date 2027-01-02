@@ -79,15 +79,21 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: {{ .Values.pgid }}
       containers:
         - name: borgwarehouse
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -98,7 +104,9 @@ spec:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: FQDN, value: "{{ .Values.fqdn }}" }
             - { name: BETTER_AUTH_URL, value: "{{ .Values.authUrl }}" }
-            - { name: BETTER_AUTH_SECRET, value: "{{ .Values.authSecret }}" }
+            - name: BETTER_AUTH_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: authSecret }
             - { name: SSH_SERVER_PORT, value: "{{ .Values.sshPort }}" }
             {{- with .Values.setupSecret }}
             - { name: SETUP_SECRET, value: {{ . | quote }} }

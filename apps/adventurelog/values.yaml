@@ -5,7 +5,7 @@ image:
 
 timezone: Etc/UTC
 siteUrl: http://localhost:8015
-postgresPassword: adventure-change-me
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: postgis/postgis:16-3.7

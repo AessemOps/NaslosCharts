@@ -4,7 +4,7 @@ description: Movie collection manager for Usenet and BitTorrent.
 category: media
 icon: "Ra"
 website: https://radarr.video
-version: 0.1.6
+version: 0.1.7
 capabilities: [env]
 tags: [media, movies, automation]
 schema:
@@ -39,7 +39,7 @@ services:
     scheme: http
 exposure:
   subdomain: radarr
-  tls: false
+  tls: true
   auth: true
   localOnly: false
   internet: true

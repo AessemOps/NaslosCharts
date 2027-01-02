@@ -11,10 +11,10 @@ baseUrl: https://miniflux.local
 # Initial administrator account. CREATE_ADMIN only runs on first start against
 # an empty database; change the password in the app afterwards.
 adminUsername: admin
-adminPassword: miniflux-change-me
+adminPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Password for the bundled PostgreSQL database.
-dbPassword: miniflux-change-me
+dbPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Feed refresh interval in minutes.
 pollingFrequency: 60

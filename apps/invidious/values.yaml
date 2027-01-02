@@ -7,8 +7,8 @@ timezone: Etc/UTC
 
 # Public domain of the instance (no scheme or port), used for absolute links.
 domain: localhost
-hmacKey: invidious-change-me
-postgresPassword: invidious-change-me
+hmacKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: postgres:16-alpine

@@ -4,7 +4,7 @@ description: Real-time monitoring dashboard for the app container.
 category: networking
 icon: "Nd"
 website: https://www.netdata.cloud
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [monitoring, metrics, observability]
 schema:

@@ -9,7 +9,7 @@ pgid: 1000
 
 fqdn: borgwarehouse.example.com
 authUrl: https://borgwarehouse.example.com
-authSecret: change-me-borgwarehouse
+authSecret: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Port the app's SSH server listens on. Use 2222 to avoid a privileged port.
 sshPort: 2222

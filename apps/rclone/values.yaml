@@ -5,7 +5,7 @@ image:
 
 # Web GUI / RC API credentials.
 rcUser: admin
-rcPassword: rclone-change-me
+rcPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 persistence:
   config:

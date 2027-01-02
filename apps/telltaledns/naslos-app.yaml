@@ -4,7 +4,7 @@ description: DNS resolver and ad blocker with per-device rules and query explana
 category: networking
 icon: "Tt"
 website: https://paimonsoror.github.io/telltaledns/
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [dns, adblock, networking, privacy]
 schema:

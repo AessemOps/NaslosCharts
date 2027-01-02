@@ -40,10 +40,15 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
         checksum/config: {{ include "searxng.settings" . | sha256sum }}
         checksum/templates: {{ .Files.Get "files/patch-templates.py" | sha256sum }}
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         - name: patch-templates
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -53,17 +58,31 @@ spec:
             - name: AUTH_COOKIE
               value: {{ .Values.authCookie | quote }}
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 0
             runAsNonRoot: false
           volumeMounts:
             - { name: templates, mountPath: /templates }
             - { name: templates-patch, mountPath: /patch, readOnly: true }
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
       containers:
         - name: searxng
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
+          env:
+            - name: SEARXNG_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: secretKey }
           ports:
             - { name: http, containerPort: 8080 }
           volumeMounts:

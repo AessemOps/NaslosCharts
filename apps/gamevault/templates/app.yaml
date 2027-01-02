@@ -95,15 +95,21 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: {{ .Values.pgid }}
       containers:
         - name: gamevault
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -114,7 +120,9 @@ spec:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: DB_SYSTEM, value: "SQLITE" }
             - { name: SERVER_ADMIN_USERNAME, value: "{{ .Values.adminUsername }}" }
-            - { name: SERVER_ADMIN_PASSWORD, value: "{{ .Values.adminPassword }}" }
+            - name: SERVER_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: adminPassword }
             - { name: SERVER_REGISTRATION_DISABLED, value: "{{ .Values.registrationDisabled }}" }
             - { name: VOLUMES_CONFIG, value: "/config" }
             - { name: VOLUMES_FILES, value: "/files" }

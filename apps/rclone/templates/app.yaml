@@ -34,26 +34,35 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: rclone
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: RCLONE_CONFIG, value: /config/rclone.conf }
+            - name: RCLONE_PASS
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: rcPassword }
           args:
             - gui
             - "--addr=0.0.0.0:5572"
             - --no-open-browser
             - {{ printf "--user=%s" .Values.rcUser | quote }}
-            - {{ printf "--pass=%s" .Values.rcPassword | quote }}
             - "--config=/config/rclone.conf"
           ports:
             - { name: http, containerPort: 5572 }

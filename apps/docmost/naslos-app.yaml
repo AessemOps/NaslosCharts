@@ -5,7 +5,7 @@ description: Collaborative wiki and documentation platform with a rich editor an
 category: productivity
 icon: D
 website: https://docmost.com
-version: 0.1.0
+version: 0.1.1
 capabilities:
 - env
 tags:
@@ -25,13 +25,13 @@ schema:
       title: Application secret
       format: password
       description: Secret used to sign sessions and invite links.
-      default: docmost-change-me-docmost-change-me
+      default: ""
     postgresPassword:
       type: string
       title: Database password
       format: password
       description: Password for the bundled PostgreSQL database.
-      default: docmost-change-me
+      default: ""
     timezone:
       type: string
       title: Timezone
@@ -42,8 +42,8 @@ schema:
   - postgresPassword
 defaultValues:
   appUrl: http://localhost:3000
-  appSecret: docmost-change-me-docmost-change-me
-  postgresPassword: docmost-change-me
+  appSecret: ""
+  postgresPassword: ""
   timezone: Etc/UTC
 services:
 - name: '{{ .Release.Name }}'

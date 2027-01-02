@@ -11,7 +11,7 @@ locale: en-US
 # the first login.
 enableLogin: true
 adminUsername: admin
-adminPassword: stirling-change-me
+adminPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 persistence:
   # Application settings and the internal user database.

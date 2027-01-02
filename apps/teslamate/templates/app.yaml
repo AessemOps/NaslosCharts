@@ -50,21 +50,30 @@ spec:
       app.kubernetes.io/component: postgres
   template:
     metadata:
+      annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: postgres
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 999
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.postgres.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: POSTGRES_DB, value: "{{ .Values.postgres.database }}" }
             - { name: POSTGRES_USER, value: "{{ .Values.postgres.user }}" }
-            - { name: POSTGRES_PASSWORD, value: {{ .Values.databasePassword | quote }} }
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: databasePassword }
             - { name: TZ, value: "{{ .Values.timezone }}" }
           ports:
             - { name: postgres, containerPort: 5432 }
@@ -129,27 +138,37 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 10001
       containers:
         - name: teslamate
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: DATABASE_USER, value: "{{ .Values.postgres.user }}" }
-            - { name: DATABASE_PASS, value: {{ .Values.databasePassword | quote }} }
+            - name: DATABASE_PASS
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: databasePassword }
             - { name: DATABASE_NAME, value: "{{ .Values.postgres.database }}" }
             - { name: DATABASE_HOST, value: "{{ .Release.Name }}-postgres" }
             - { name: DATABASE_PORT, value: "5432" }
-            - { name: ENCRYPTION_KEY, value: {{ .Values.encryptionKey | quote }} }
+            - name: ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: encryptionKey }
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: DISABLE_MQTT, value: "true" }
           ports:

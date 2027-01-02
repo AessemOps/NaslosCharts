@@ -11,9 +11,9 @@ applicationHosts: localhost,127.0.0.1
 applicationProtocol: https
 
 # PostgreSQL password for the bundled PostGIS database (user postgres).
-databasePassword: dawarich-change-me
+databasePassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 # Signs cookies and encrypted attributes. Generate with `bin/rails secret`.
-secretKeyBase: dawarich-change-me-dawarich-change-me-dawarich-change-me
+secretKeyBase: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: postgis/postgis:17-3.7-alpine

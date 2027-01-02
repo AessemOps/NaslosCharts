@@ -4,7 +4,7 @@ image:
   pullPolicy: IfNotPresent
 
 # Password for the bundled PostgreSQL user.
-postgresPassword: sonarqube-change-me
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: postgres:16-alpine

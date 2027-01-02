@@ -16,8 +16,8 @@ timezone: Etc/UTC
 
 # Public URL users open. Set it to the exposed host when behind Traefik.
 nextAuthUrl: http://localhost:3000
-nextAuthSecret: karakeep-change-me-karakeep-change-me
-meiliMasterKey: karakeep-change-me
+nextAuthSecret: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+meiliMasterKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 persistence:
   # Bookmarks, archives and cached content.

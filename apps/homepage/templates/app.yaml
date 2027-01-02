@@ -52,7 +52,10 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       initContainers:
         - name: fix-permissions
@@ -60,12 +63,22 @@ spec:
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command: ["sh", "-c", "chown -R {{ .Values.puid }}:{{ .Values.pgid }} /app/config /app/public/images"]
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 0
           volumeMounts:
             - { name: config, mountPath: /app/config }
             - { name: images, mountPath: /app/public/images }
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
       containers:
         - name: homepage
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:

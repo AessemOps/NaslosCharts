@@ -4,7 +4,7 @@ description: Nous Research Hermes Agent gateway with a web dashboard.
 category: productivity
 icon: "He"
 website: https://hermes-agent.nousresearch.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [ai, agent, gateway, dashboard]
 schema:
@@ -30,19 +30,19 @@ schema:
       type: string
       title: Dashboard password
       format: password
-      default: hermes-change-me
+      default: ""
     dashboardSecret:
       type: string
       title: Dashboard session secret
       format: password
-      default: hermes-dashboard-change-me
+      default: ""
   required: [timezone, dashboardUsername, dashboardPassword, dashboardSecret]
 defaultValues:
   timezone: Etc/UTC
   apiServerKey: ""
   dashboardUsername: admin
-  dashboardPassword: hermes-change-me
-  dashboardSecret: hermes-dashboard-change-me
+  dashboardPassword: ""
+  dashboardSecret: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 9119

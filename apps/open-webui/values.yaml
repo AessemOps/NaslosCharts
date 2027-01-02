@@ -14,11 +14,11 @@ ollamaUrl: ""
 
 # Signing key for sessions. Keep it stable; change the default and rotate only
 # if you accept that users are logged out.
-secretKey: open-webui-change-me
+secretKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Initial administrator account, seeded on first start when no users exist.
 adminEmail: admin@example.com
-adminPassword: open-webui-change-me
+adminPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Public URL of the app, used for links and integrations.
 publicUrl: https://chat.local

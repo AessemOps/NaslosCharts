@@ -4,7 +4,7 @@ description: Subtitle manager that keeps Sonarr and Radarr libraries in sync.
 category: media
 icon: "Bz"
 website: https://www.bazarr.media
-version: 0.1.4
+version: 0.1.5
 capabilities: [env]
 tags: [media, subtitles, automation]
 schema:
@@ -33,7 +33,7 @@ services:
     scheme: http
 exposure:
   subdomain: bazarr
-  tls: false
+  tls: true
   # Bazarr ships without authentication enabled by default; keep Authelia in front.
   auth: true
   localOnly: false

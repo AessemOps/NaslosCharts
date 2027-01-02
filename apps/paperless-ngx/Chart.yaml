@@ -2,7 +2,7 @@ apiVersion: v2
 name: paperless-ngx
 description: Document management system with OCR, tagging and full-text search
 type: application
-version: 0.1.0
+version: 0.1.1
 appVersion: "latest"
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/paperless-ngx.png
 home: https://docs.paperless-ngx.com

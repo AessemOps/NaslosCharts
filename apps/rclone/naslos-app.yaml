@@ -4,7 +4,7 @@ description: rclone remote control with a web GUI and a persistent rclone config
 category: productivity
 icon: "RC"
 website: https://rclone.org
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [rclone, sync, storage]
 schema:
@@ -18,11 +18,11 @@ schema:
       type: string
       title: Web UI password
       format: password
-      default: rclone-change-me
+      default: ""
   required: [rcUser, rcPassword]
 defaultValues:
   rcUser: admin
-  rcPassword: rclone-change-me
+  rcPassword: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 5572

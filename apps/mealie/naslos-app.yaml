@@ -4,7 +4,7 @@ description: Recipe manager and meal planner for your household.
 category: productivity
 icon: Me
 website: https://mealie.io
-version: 0.1.0
+version: 0.1.1
 capabilities:
 - env
 tags:

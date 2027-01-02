@@ -4,7 +4,7 @@ description: Bookmark everything, archive it and search with AI-assisted tagging
 category: productivity
 icon: K
 website: https://karakeep.app
-version: 0.1.0
+version: 0.1.1
 capabilities:
 - env
 tags:
@@ -24,13 +24,13 @@ schema:
       title: Authentication secret
       format: password
       description: Secret used by NextAuth to sign sessions.
-      default: karakeep-change-me-karakeep-change-me
+      default: ""
     meiliMasterKey:
       type: string
       title: Meilisearch master key
       format: password
       description: Master key shared by the app and the bundled Meilisearch.
-      default: karakeep-change-me
+      default: ""
     timezone:
       type: string
       title: Timezone
@@ -41,8 +41,8 @@ schema:
   - meiliMasterKey
 defaultValues:
   nextAuthUrl: http://localhost:3000
-  nextAuthSecret: karakeep-change-me-karakeep-change-me
-  meiliMasterKey: karakeep-change-me
+  nextAuthSecret: ""
+  meiliMasterKey: ""
   timezone: Etc/UTC
 services:
 - name: '{{ .Release.Name }}'

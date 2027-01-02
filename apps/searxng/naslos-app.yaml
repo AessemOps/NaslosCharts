@@ -4,7 +4,7 @@ description: Privacy-respecting metasearch engine that aggregates many sources.
 category: networking
 icon: "Sr"
 website: https://docs.searxng.org
-version: 0.1.4
+version: 0.1.5
 capabilities: [env]
 tags: [search, privacy]
 schema:
@@ -15,10 +15,10 @@ schema:
       title: Secret key
       format: password
       description: Signs the session cookie. Change this before exposing SearXNG.
-      default: change-me-naslos-searxng
+      default: ""
   required: [secretKey]
 defaultValues:
-  secretKey: change-me-naslos-searxng
+  secretKey: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 8080

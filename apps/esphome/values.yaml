@@ -7,7 +7,7 @@ timezone: Etc/UTC
 
 # Dashboard credentials. Change the password before exposing the app.
 dashboardUsername: admin
-dashboardPassword: change-me
+dashboardPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 persistence:
   config:

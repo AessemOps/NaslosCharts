@@ -8,7 +8,7 @@ puid: 1000
 pgid: 1000
 
 # Password for the code-server web login. Change it before exposing the app.
-password: code-server-change-me
+password: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 # Optional password for sudo inside the integrated terminal. Empty = disabled.
 sudoPassword: ""
 

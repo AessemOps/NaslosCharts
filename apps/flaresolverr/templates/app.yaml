@@ -20,6 +20,10 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       {{- with ((.Values.dns | default dict).nameservers) }}
       dnsPolicy: None
       dnsConfig:
@@ -35,6 +39,8 @@ spec:
       {{- end }}
       containers:
         - name: flaresolverr
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:

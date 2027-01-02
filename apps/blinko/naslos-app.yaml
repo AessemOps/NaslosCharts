@@ -4,7 +4,7 @@ description: AI-powered card notes with local data ownership.
 category: productivity
 icon: "BL"
 website: https://blinko.space
-version: 0.1.2
+version: 0.1.3
 capabilities: [env]
 tags: [notes, ai, productivity]
 schema:
@@ -24,13 +24,13 @@ schema:
       title: NextAuth secret
       format: password
       description: Random secret used to sign sessions.
-      default: change-me-blinko-nextauth-secret
+      default: ""
     postgresPassword:
       type: string
       title: Database password
       format: password
       description: Password for the bundled PostgreSQL database.
-      default: blinko-change-me
+      default: ""
     gpuEnabled:
       type: boolean
       title: Enable GPU
@@ -49,8 +49,8 @@ schema:
 defaultValues:
   timezone: Etc/UTC
   externalUrl: http://localhost:1111
-  nextAuthSecret: change-me-blinko-nextauth-secret
-  postgresPassword: blinko-change-me
+  nextAuthSecret: ""
+  postgresPassword: ""
   gpuEnabled: false
   gpuCount: 1
   gpuRuntimeClass: ""

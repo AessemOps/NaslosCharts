@@ -4,7 +4,7 @@ description: Self-hosted image sharing platform with collections and share links
 category: productivity
 icon: "Sl"
 website: https://docs.slinkapp.io
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [images, sharing, media]
 schema:

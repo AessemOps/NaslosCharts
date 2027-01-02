@@ -31,22 +31,30 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: vikunja
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
-            - { name: VIKUNJA_SERVICE_SECRET, value: {{ .Values.jwtSecret | quote }} }
+            - name: VIKUNJA_SERVICE_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: jwtSecret }
             - { name: VIKUNJA_SERVICE_PUBLICURL, value: {{ .Values.publicUrl | quote }} }
             - { name: VIKUNJA_SERVICE_ENABLEREGISTRATION, value: "{{ .Values.enableRegistration }}" }
             - { name: VIKUNJA_SERVICE_TIMEZONE, value: "{{ .Values.timezone }}" }

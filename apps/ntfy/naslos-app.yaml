@@ -4,7 +4,7 @@ description: Simple HTTP-based push notification server for scripts, apps and de
 category: productivity
 icon: "Nt"
 website: https://ntfy.sh
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [notifications, push, webhooks]
 schema:

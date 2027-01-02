@@ -4,7 +4,7 @@ description: Personal music server and streaming for your own library.
 category: media
 icon: "Nd"
 website: https://www.navidrome.org
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [media, music, streaming]
 schema:

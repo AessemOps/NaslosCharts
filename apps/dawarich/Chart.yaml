@@ -2,7 +2,7 @@ apiVersion: v2
 name: dawarich
 description: Self-hosted location history and trip tracker for your devices
 type: application
-version: 0.1.0
+version: 0.1.1
 appVersion: "latest"
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/dawarich.png
 home: https://dawarich.app

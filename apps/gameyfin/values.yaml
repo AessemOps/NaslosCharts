@@ -8,7 +8,7 @@ puid: 1000
 pgid: 1000
 
 # Required by the app. Replace with `openssl rand -base64 32`.
-appKey: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+appKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 appUrl: "http://localhost:8080"
 
 # PVC providing the Naslos datasets root (the platform's `naslos-datasets`),

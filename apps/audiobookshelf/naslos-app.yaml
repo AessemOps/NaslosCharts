@@ -4,7 +4,7 @@ description: Self-hosted audiobook and podcast server with apps for every platfo
 category: media
 icon: "A"
 website: https://www.audiobookshelf.org
-version: 0.1.3
+version: 0.1.4
 capabilities: [env]
 tags: [media, audiobooks, podcasts]
 schema:
@@ -33,7 +33,7 @@ services:
     scheme: http
 exposure:
   subdomain: audiobookshelf
-  tls: false
+  tls: true
   auth: true
   localOnly: false
   internet: true

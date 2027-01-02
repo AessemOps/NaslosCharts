@@ -43,6 +43,9 @@ FORBIDDEN_DIND_BIND = re.compile(r"tcp://0\.0\.0\.0:2375|0\.0\.0\.0:2375")
 FORBIDDEN_HOSTPATH_VAR_MNT = re.compile(
     r"hostPath:\s*(?:\n[ \t]+path:\s*|\{\s*path:\s*)['\"]?/var/mnt/?['\"]?(?:\s|$|,|\})"
 )
+FORBIDDEN_PLACEHOLDER_SECRET = re.compile(
+    r"(?i)(?:change[-_]?me|MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=|dGVzbGFtYXRlLWNoYW5nZS1tZS0zMi1ieXRlLWtleSE=)"
+)
 
 
 def load_yaml(path: str):
@@ -141,14 +144,30 @@ def check_chart_sources(folder: str) -> list[str]:
 
     values_path = f"apps/{folder}/values.yaml"
     if os.path.exists(values_path):
+        with open(values_path, encoding="utf-8") as handle:
+            raw_values = handle.read()
+        if FORBIDDEN_PLACEHOLDER_SECRET.search(raw_values):
+            errors.append(
+                f"{folder}: values.yaml contains a hardcoded placeholder secret "
+                "(generate secrets in templates/secrets.yaml with lookup + randAlphaNum/randBytes)"
+            )
         try:
-            values = load_yaml(values_path)
+            values = yaml.safe_load(raw_values) or {}
         except yaml.YAMLError as exc:
             return [f"{folder}: cannot parse values.yaml: {exc}"]
         if isinstance(values, dict) and is_root_var_mnt(values.get("hostPath")):
             errors.append(
                 f"{folder}: values.yaml defaults hostPath to {values.get('hostPath')!r} "
                 "(must not default to /var/mnt)"
+            )
+
+    manifest_path = f"apps/{folder}/naslos-app.yaml"
+    if os.path.exists(manifest_path):
+        with open(manifest_path, encoding="utf-8") as handle:
+            raw_manifest = handle.read()
+        if FORBIDDEN_PLACEHOLDER_SECRET.search(raw_manifest):
+            errors.append(
+                f"{folder}: naslos-app.yaml contains a hardcoded placeholder secret default"
             )
 
     template_paths = sorted(glob.glob(f"apps/{folder}/templates/**/*", recursive=True))
@@ -165,6 +184,10 @@ def check_chart_sources(folder: str) -> list[str]:
         if FORBIDDEN_HOSTPATH_VAR_MNT.search(content):
             errors.append(
                 f"{folder}: {path} declares a literal hostPath pointing at /var/mnt"
+            )
+        if FORBIDDEN_PLACEHOLDER_SECRET.search(content):
+            errors.append(
+                f"{folder}: {path} contains a hardcoded placeholder secret"
             )
 
     return errors
@@ -189,9 +212,13 @@ def check_rendered_chart(folder: str, manifest: dict) -> list[str]:
         return [f"{folder}: helm template failed: {detail[-1] if detail else exc.returncode}"]
 
     errors: list[str] = []
+    is_privileged = bool(manifest.get("privileged", False))
+    exposure = manifest.get("exposure") or {}
+    if isinstance(exposure, dict) and not is_privileged and exposure.get("tls") is not True:
+        errors.append(f"{folder}: baseline app exposure.tls must default to true")
+
     capabilities = manifest.get("capabilities")
     expects_env = isinstance(capabilities, list) and "env" in capabilities
-    is_privileged = bool(manifest.get("privileged", False))
     secret_name = f"{ENV_SECRET_PREFIX}{folder}"
     wired = False
 
@@ -210,8 +237,32 @@ def check_rendered_chart(folder: str, manifest: dict) -> list[str]:
         containers = pod_spec.get("containers") or []
         init_containers = pod_spec.get("initContainers") or []
 
+        if pod_spec.get("automountServiceAccountToken") is not False:
+            errors.append(
+                f"{folder}: workload {workload_name!r} must set automountServiceAccountToken: false"
+            )
+
+        pod_sc = pod_spec.get("securityContext") or {}
+        seccomp = pod_sc.get("seccompProfile") or {}
+        if seccomp.get("type") != "RuntimeDefault":
+            errors.append(
+                f"{folder}: workload {workload_name!r} must set "
+                "securityContext.seccompProfile.type: RuntimeDefault"
+            )
+
         for container in list(containers) + list(init_containers):
             cname = container.get("name")
+            c_sc = container.get("securityContext") or {}
+            if not c_sc.get("privileged") and c_sc.get("allowPrivilegeEscalation") is not False:
+                errors.append(
+                    f"{folder}: container {cname!r} must set "
+                    "securityContext.allowPrivilegeEscalation: false"
+                )
+            res = container.get("resources") or {}
+            if not res.get("requests") or not res.get("limits"):
+                errors.append(
+                    f"{folder}: container {cname!r} must declare both resources.requests and resources.limits"
+                )
             for field in ("command", "args"):
                 tokens = container.get(field) or []
                 for token in tokens:

@@ -4,7 +4,7 @@ description: Self-hosted habit tracker with streaks, notes and a clean web UI.
 category: productivity
 icon: "BH"
 website: https://beaverhabits.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [habits, productivity, tracking]
 schema:

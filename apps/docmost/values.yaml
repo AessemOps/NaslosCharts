@@ -7,8 +7,8 @@ timezone: Etc/UTC
 
 # Public URL users open. Set it to the exposed host when behind Traefik.
 appUrl: http://localhost:3000
-appSecret: docmost-change-me-docmost-change-me
-postgresPassword: docmost-change-me
+appSecret: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: postgres:16-alpine

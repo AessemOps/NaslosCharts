@@ -79,15 +79,22 @@ spec:
       app.kubernetes.io/component: mariadb
   template:
     metadata:
+      annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: mariadb
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: {{ .Values.pgid }}
       containers:
         - name: mariadb
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.mariadb.image }}"
           imagePullPolicy: IfNotPresent
           env:
@@ -96,8 +103,12 @@ spec:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: MYSQL_DATABASE, value: "{{ .Values.mariadb.database }}" }
             - { name: MYSQL_USER, value: "{{ .Values.mariadb.user }}" }
-            - { name: MYSQL_PASSWORD, value: "{{ .Values.mariadbPassword }}" }
-            - { name: MYSQL_ROOT_PASSWORD, value: "{{ .Values.mariadbRootPassword }}" }
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: mariadbPassword }
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: mariadbRootPassword }
           ports:
             - { name: mysql, containerPort: 3306 }
           volumeMounts:
@@ -166,7 +177,10 @@ spec:
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
         checksum/nginx: {{ .Files.Get "files/patch-nginx.sh" | sha256sum }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: {{ .Values.pgid }}
       initContainers:
         - name: patch-nginx
@@ -177,13 +191,23 @@ spec:
             - { name: PUID, value: "{{ .Values.puid }}" }
             - { name: PGID, value: "{{ .Values.pgid }}" }
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 0
             runAsNonRoot: false
           volumeMounts:
             - { name: config, mountPath: /config }
             - { name: nginx-patch, mountPath: /patch, readOnly: true }
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
       containers:
         - name: projectsend
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:

@@ -4,7 +4,7 @@ description: Network-wide DNS sinkhole and ad blocker with a web dashboard.
 category: networking
 icon: "Pi"
 website: https://pi-hole.net
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [dns, adblock, networking, privacy]
 schema:
@@ -19,11 +19,11 @@ schema:
       title: Admin password
       format: password
       description: Password for the Pi-hole admin UI. Change this before exposing Pi-hole.
-      default: pihole-change-me
+      default: ""
   required: [timezone, password]
 defaultValues:
   timezone: Etc/UTC
-  password: pihole-change-me
+  password: ""
 services:
   - name: "{{ .Release.Name }}"
     port: 80

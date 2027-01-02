@@ -4,7 +4,7 @@ description: Locally hosted PDF toolkit for editing, converting, merging and sig
 category: productivity
 icon: "SP"
 website: https://stirlingpdf.io
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [pdf, documents, tools]
 schema:
@@ -20,7 +20,7 @@ schema:
       title: Admin password
       format: password
       description: Initial administrator password. Only used while the app has no users.
-      default: stirling-change-me
+      default: ""
     locale:
       type: string
       title: Locale
@@ -33,7 +33,7 @@ schema:
   required: [adminUsername, adminPassword, locale, timezone]
 defaultValues:
   adminUsername: admin
-  adminPassword: stirling-change-me
+  adminPassword: ""
   locale: en-US
   timezone: Etc/UTC
 services:
@@ -45,4 +45,4 @@ exposure:
   tls: true
   auth: true
   localOnly: false
-  internet: true
+  internet: false

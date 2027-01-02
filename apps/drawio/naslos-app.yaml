@@ -4,7 +4,7 @@ description: draw.io diagram editor served from your own node.
 category: productivity
 icon: "D"
 website: https://www.drawio.com
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [diagrams, drawing, productivity]
 schema:
@@ -27,4 +27,4 @@ exposure:
   tls: true
   auth: true
   localOnly: false
-  internet: true
+  internet: false

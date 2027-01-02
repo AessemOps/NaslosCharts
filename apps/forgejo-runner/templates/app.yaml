@@ -87,7 +87,10 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: dind
@@ -112,6 +115,7 @@ spec:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           command: ["forgejo-runner", "daemon", "--config", "/etc/forgejo-runner/config.yml"]
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 1000
             runAsGroup: 1000
           env:

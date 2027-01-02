@@ -4,7 +4,7 @@ description: Open-source home automation platform with local control and privacy
 category: smart-home
 icon: "HA"
 website: https://www.home-assistant.io
-version: 0.1.2
+version: 0.1.3
 capabilities: [env]
 tags: [smart-home, automation, iot]
 schema:
@@ -23,7 +23,7 @@ services:
     scheme: http
 exposure:
   subdomain: home-assistant
-  tls: false
+  tls: true
   auth: false
   localOnly: false
   internet: true

@@ -50,20 +50,29 @@ spec:
       app.kubernetes.io/component: meilisearch
   template:
     metadata:
+      annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: meilisearch
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: meilisearch
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.meilisearch.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: MEILI_NO_ANALYTICS, value: "true" }
-            - { name: MEILI_MASTER_KEY, value: {{ .Values.meiliMasterKey | quote }} }
+            - name: MEILI_MASTER_KEY
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: meiliMasterKey }
             - { name: MEILI_ENV, value: "production" }
           ports:
             - { name: http, containerPort: 7700 }
@@ -125,10 +134,15 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: chrome
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 65534
       containers:
         - name: chrome
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.chrome.image }}"
           imagePullPolicy: IfNotPresent
           args:
@@ -193,26 +207,36 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: karakeep
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - secretRef: { name: naslos-env-{{ .Release.Name }}, optional: true }
           env:
             - { name: DATA_DIR, value: /data }
-            - { name: NEXTAUTH_SECRET, value: {{ .Values.nextAuthSecret | quote }} }
+            - name: NEXTAUTH_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: nextAuthSecret }
             - { name: NEXTAUTH_URL, value: {{ .Values.nextAuthUrl | quote }} }
             - { name: MEILI_ADDR, value: "http://{{ .Release.Name }}-meilisearch:7700" }
-            - { name: MEILI_MASTER_KEY, value: {{ .Values.meiliMasterKey | quote }} }
+            - name: MEILI_MASTER_KEY
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: meiliMasterKey }
             - { name: BROWSER_WEB_URL, value: "http://{{ .Release.Name }}-chrome:9222" }
             - { name: TZ, value: "{{ .Values.timezone }}" }
           ports:

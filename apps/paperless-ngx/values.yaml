@@ -7,12 +7,12 @@ timezone: Etc/UTC
 
 # Public URL users open. Set it to the exposed host when behind Traefik.
 siteUrl: http://localhost:8000
-secretKey: paperless-change-me
-postgresPassword: paperless-change-me
+secretKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 # Superuser created on the first start against an empty database.
 adminUser: admin
-adminPassword: paperless-change-me
+adminPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 ocrLanguage: eng
 
 postgres:

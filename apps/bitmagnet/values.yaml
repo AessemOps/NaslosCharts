@@ -4,7 +4,7 @@ image:
   pullPolicy: IfNotPresent
 
 timezone: Etc/UTC
-postgresPassword: bitmagnet-change-me
+postgresPassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 tmdbApiKey: ""
 
 postgres:

@@ -4,7 +4,7 @@ description: Proxy server that bypasses Cloudflare and DDoS-Guard challenges for
 category: networking
 icon: "F"
 website: https://github.com/FlareSolverr/FlareSolverr
-version: 0.1.3
+version: 0.1.4
 capabilities: [env]
 tags: [indexers, proxy]
 schema:
@@ -29,7 +29,7 @@ services:
     scheme: http
 exposure:
   subdomain: ""
-  tls: false
+  tls: true
   auth: false
   localOnly: true
   internet: true

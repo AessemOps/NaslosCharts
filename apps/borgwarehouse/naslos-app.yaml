@@ -4,7 +4,7 @@ description: Web UI and central repository server for BorgBackup clients.
 category: productivity
 icon: "BW"
 website: https://borgwarehouse.com
-version: 0.1.2
+version: 0.1.3
 capabilities: [env]
 tags: [backup, borg, storage]
 schema:
@@ -29,7 +29,7 @@ schema:
       title: Auth secret
       format: password
       description: Random secret used by the auth layer.
-      default: change-me-borgwarehouse
+      default: ""
     sshPort:
       type: integer
       title: SSH port
@@ -46,7 +46,7 @@ defaultValues:
   timezone: Etc/UTC
   fqdn: borgwarehouse.example.com
   authUrl: https://borgwarehouse.example.com
-  authSecret: change-me-borgwarehouse
+  authSecret: ""
   sshPort: 2222
   setupSecret: ""
 services:

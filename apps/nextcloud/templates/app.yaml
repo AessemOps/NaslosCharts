@@ -50,20 +50,32 @@ spec:
       app.kubernetes.io/component: mariadb
   template:
     metadata:
+      annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: mariadb
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: mariadb
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.mariadb.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: MARIADB_DATABASE, value: "{{ .Values.mariadb.database }}" }
             - { name: MARIADB_USER, value: "{{ .Values.mariadb.user }}" }
-            - { name: MARIADB_PASSWORD, value: {{ .Values.mariadbPassword | quote }} }
-            - { name: MARIADB_ROOT_PASSWORD, value: {{ .Values.mariadbRootPassword | quote }} }
+            - name: MARIADB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: mariadbPassword }
+            - name: MARIADB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: mariadbRootPassword }
           ports:
             - { name: mysql, containerPort: 3306 }
           volumeMounts:
@@ -125,16 +137,22 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: app
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 33
       containers:
         - name: nextcloud
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -143,9 +161,13 @@ spec:
             - { name: MYSQL_HOST, value: "{{ .Release.Name }}-mariadb" }
             - { name: MYSQL_DATABASE, value: "{{ .Values.mariadb.database }}" }
             - { name: MYSQL_USER, value: "{{ .Values.mariadb.user }}" }
-            - { name: MYSQL_PASSWORD, value: {{ .Values.mariadbPassword | quote }} }
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: mariadbPassword }
             - { name: NEXTCLOUD_ADMIN_USER, value: "{{ .Values.adminUser }}" }
-            - { name: NEXTCLOUD_ADMIN_PASSWORD, value: {{ .Values.adminPassword | quote }} }
+            - name: NEXTCLOUD_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: adminPassword }
             - { name: NEXTCLOUD_TRUSTED_DOMAINS, value: "{{ .Values.trustedDomain }} localhost" }
             - { name: PHP_MEMORY_LIMIT, value: "{{ .Values.phpMemoryLimit }}" }
           ports:

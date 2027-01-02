@@ -4,7 +4,7 @@ description: Self-hosted Tailscale control server for a private tailnet.
 category: networking
 icon: "Hs"
 website: https://headscale.net
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [vpn, tailscale, networking, mesh]
 schema:

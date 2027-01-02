@@ -4,7 +4,7 @@ description: Continuous peer-to-peer file synchronization for your devices.
 category: productivity
 icon: "St"
 website: https://syncthing.net
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [sync, files, peer-to-peer]
 schema:

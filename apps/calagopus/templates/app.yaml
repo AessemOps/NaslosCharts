@@ -84,19 +84,29 @@ spec:
       app.kubernetes.io/component: postgres
   template:
     metadata:
+      annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: postgres
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.postgres.image }}"
           imagePullPolicy: IfNotPresent
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: POSTGRES_USER, value: "{{ .Values.postgres.user }}" }
-            - { name: POSTGRES_PASSWORD, value: "{{ .Values.postgresPassword }}" }
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: postgresPassword }
             - { name: POSTGRES_DB, value: "{{ .Values.postgres.database }}" }
             - { name: PGDATA, value: "/data" }
           ports:
@@ -161,8 +171,14 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: cache
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: cache
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.cache.image }}"
           imagePullPolicy: IfNotPresent
           command: ["valkey-server", "--protected-mode", "no", "--save", "60", "1"]
@@ -226,24 +242,39 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: panel
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       initContainers:
         - name: wait-for-dependencies
+          securityContext:
+            allowPrivilegeEscalation: false
           image: busybox:1.36
           command: ["sh", "-c"]
           args:
             - |
               until nc -z {{ .Release.Name }}-postgres 5432; do echo "waiting for postgres"; sleep 2; done
               until nc -z {{ .Release.Name }}-cache 6379; do echo "waiting for cache"; sleep 2; done
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
       containers:
         - name: panel
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -251,14 +282,18 @@ spec:
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: REDIS_URL, value: "redis://{{ .Release.Name }}-cache:6379" }
-            - { name: DATABASE_URL, value: "postgresql://{{ .Values.postgres.user }}:{{ .Values.postgresPassword }}@{{ .Release.Name }}-postgres:5432/{{ .Values.postgres.database }}" }
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: databaseUrl }
             - { name: DATABASE_MIGRATE, value: "true" }
             - { name: PORT, value: "8000" }
             - { name: APP_DEBUG, value: "false" }
             - { name: APP_LOG_DIRECTORY, value: "/var/log/calagopus" }
             - { name: APP_PRIMARY, value: "true" }
             - { name: APP_ENABLE_WINGS_PROXY, value: "true" }
-            - { name: APP_ENCRYPTION_KEY, value: "{{ .Values.appEncryptionKey }}" }
+            - name: APP_ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: appEncryptionKey }
             - { name: APP_USE_DECRYPTION_CACHE, value: "true" }
             - { name: APP_USE_INTERNAL_CACHE, value: "true" }
           ports:

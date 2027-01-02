@@ -36,7 +36,10 @@ spec:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: {{ .Values.pgid }}
       # gluetun establishes the tunnel and the pod's default route; prowlarr
       # shares the pod network namespace, so its traffic exits through the VPN.
@@ -45,6 +48,7 @@ spec:
           image: "{{ .Values.vpnImage }}"
           imagePullPolicy: IfNotPresent
           securityContext:
+            allowPrivilegeEscalation: false
             capabilities:
               add: ["NET_ADMIN"]
           env:
@@ -64,7 +68,22 @@ spec:
             tcpSocket: { port: 8000 }
             initialDelaySeconds: 5
             periodSeconds: 15
+          livenessProbe:
+            exec:
+              command: ["/gluetun-entrypoint", "healthcheck"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
         - name: prowlarr
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -101,6 +120,8 @@ spec:
         # Shares the gluetun network namespace, so it exits through the same
         # VPN address as Prowlarr (required for Cloudflare clearance cookies).
         - name: flaresolverr
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.flaresolverr.image.repository }}:{{ .Values.flaresolverr.image.tag }}"
           imagePullPolicy: {{ .Values.flaresolverr.image.pullPolicy }}
           env:

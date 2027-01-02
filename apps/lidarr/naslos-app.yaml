@@ -4,7 +4,7 @@ description: Music collection manager for Usenet and BitTorrent.
 category: media
 icon: "Li"
 website: https://lidarr.audio
-version: 0.1.0
+version: 0.1.1
 capabilities: [env]
 tags: [media, music, automation]
 schema:
@@ -39,7 +39,7 @@ services:
     scheme: http
 exposure:
   subdomain: lidarr
-  tls: false
+  tls: true
   auth: true
   localOnly: false
   internet: true

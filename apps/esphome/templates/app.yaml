@@ -31,15 +31,21 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
         naslos.io/env-checksum: {{ .Values.naslosEnvChecksum | default "" | quote }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: esphome
+          securityContext:
+            allowPrivilegeEscalation: false
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
@@ -47,7 +53,9 @@ spec:
           env:
             - { name: TZ, value: "{{ .Values.timezone }}" }
             - { name: ESPHOME_USERNAME, value: "{{ .Values.dashboardUsername }}" }
-            - { name: ESPHOME_PASSWORD, value: "{{ .Values.dashboardPassword }}" }
+            - name: ESPHOME_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: {{ .Release.Name }}-secrets, key: dashboardPassword }
           ports:
             - { name: http, containerPort: 6052 }
           volumeMounts:

@@ -6,10 +6,10 @@ image:
 timezone: Etc/UTC
 
 # Password for the bundled PostgreSQL user teslamate.
-databasePassword: teslamate-change-me
+databasePassword: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 # Encrypts the Tesla API tokens stored in the database. TeslaMate requires a
 # 32-byte value encoded as base64; generate one with `openssl rand -base64 32`.
-encryptionKey: dGVzbGFtYXRlLWNoYW5nZS1tZS0zMi1ieXRlLWtleSE=
+encryptionKey: "" # Auto-generated in {{ .Release.Name }}-secrets if left empty
 
 postgres:
   image: postgres:16-alpine
